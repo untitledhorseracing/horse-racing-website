@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171421">
+  <title>Play | Untitled Horse Racing Game</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/site-config.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Untitled Horse Racing Game home"><img src="assets/header-logo.png" alt="Untitled horse racing game"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">☰ menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="play.html" data-page="play.html">play</a><a href="credits.html" data-page="credits.html">credits</a><a href="index.html" data-page="index.html">home</a><a href="download.html" data-page="download.html">download</a>
+      </nav>
+    </header>
+    <main class="page-content">
+      <h1 class="page-heading">play</h1>
+      <section class="play-area" aria-label="Game player">
+        <div class="play-fullscreen-row">
+          <button class="play-fullscreen-button" type="button" data-game-fullscreen aria-label="View game fullscreen">fullscreen</button>
+        </div>
+        <div class="game-frame-wrap" data-game-container>
+          <div class="game-viewport">
+            <iframe data-game-frame src="game/index.html" title="Untitled Horse Racing Game" allow="fullscreen; gamepad" allowfullscreen></iframe>
+          </div>
+        </div>
+        <p class="play-note">The game is displayed at its original 4:3 aspect ratio. Replace <code>game/index.html</code> with your packaged game HTML to make it playable here.</p>
+      </section>
+    </main>
+    <footer class="site-footer">untitled horse racing game</footer>
+  </div>
+</body>
+</html>
