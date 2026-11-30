@@ -5,7 +5,7 @@
   3. Paste a YouTube/Vimeo EMBED URL into INTRO_VIDEO_EMBED_URL if you have a trailer.
 */
 window.SITE_CONFIG = {
-  GAME_READY: false,
+  GAME_READY: true,
   GAME_FILE: "game/index.html",
   GAME_VERSION: "v2.3.5",
   GAME_SIZE_LABEL: "Will be shown when the game file is added",
