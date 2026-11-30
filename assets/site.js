@@ -24,7 +24,7 @@
     videoSlot.classList.add("has-video");
   }
 
-  // The play page keeps a 4:3 game viewport. The placeholder is replaced by the game export.
+  // The Play page loads the website-hosted game files.
   document.querySelectorAll("[data-game-frame]").forEach((frame) => {
     if (config.GAME_FILE) frame.src = config.GAME_FILE;
   });
@@ -56,26 +56,30 @@
     syncFullscreenButton();
   }
 
-  // A download link is deliberately inactive until the real game HTML has been added.
+  // Download the complete packaged game ZIP from the published GitHub Release.
   const download = document.querySelector("[data-game-download]");
   if (download) {
-    const ready = config.GAME_READY === true;
+    const downloadUrl = config.GAME_DOWNLOAD_URL || config.GAME_FILE;
+    const ready = config.GAME_READY === true && Boolean(downloadUrl);
+
     if (ready) {
-      download.href = config.GAME_FILE || "game/index.html";
-      download.download = "untitled-horse-racing-game.html";
-      download.classList.remove("is-disabled");
+      download.href = downloadUrl;
+      download.removeAttribute("download");
       download.removeAttribute("aria-disabled");
+      download.classList.remove("is-disabled");
       download.querySelector(".button-label").textContent = "download game";
+
       const status = document.querySelector("[data-download-status]");
-      if (status) status.textContent = config.GAME_SIZE_LABEL || "Game HTML ready";
+      if (status) status.textContent = config.GAME_SIZE_LABEL || "Game download ready";
     } else {
       download.href = "#game-file-not-added";
       download.setAttribute("aria-disabled", "true");
       download.classList.add("is-disabled");
       download.querySelector(".button-label").textContent = "game file not added yet";
       download.addEventListener("click", (event) => event.preventDefault());
+
       const status = document.querySelector("[data-download-status]");
-      if (status) status.textContent = "Add the packaged game HTML to enable downloads.";
+      if (status) status.textContent = "Add the packaged game download to enable downloads.";
     }
   }
 
