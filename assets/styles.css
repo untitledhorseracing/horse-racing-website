@@ -177,47 +177,57 @@ a { color: inherit; }
 /* Download format selector */
 .download-format-picker {
   position: relative; z-index: 8;
-  width: min(100%, 490px); margin: 0 auto 12px;
+  width: min(100%, 360px); margin: 0 auto 16px;
 }
 .download-format-toggle {
   position: relative; isolation: isolate;
   display: flex; align-items: center; justify-content: space-between;
-  width: 100%; min-height: 68px; padding: 0 30px;
+  width: 100%; min-height: 58px; padding: 0 25px;
   border: 0; color: #fff; background: transparent;
-  font: inherit; font-size: 22px; text-shadow: 0 2px 4px rgba(0,0,0,.8);
+  font: inherit; font-size: 20px; text-shadow: 0 2px 4px rgba(0,0,0,.8);
   cursor: pointer;
 }
 .download-format-toggle::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: url("windowHSmallVSmall.png") center / 100% 100% no-repeat;
-  filter: brightness(.48) contrast(1.15) saturate(.78);
+  border: 12px solid transparent;
+  border-image-source: url("windowHSmallVSmall.png");
+  border-image-slice: 150 fill;
+  border-image-width: 12px;
+  border-image-repeat: stretch;
+  filter: brightness(.48) contrast(1.12) saturate(.78);
 }
-.download-format-toggle:hover::before { filter: brightness(.58) contrast(1.15) saturate(.82); }
+.download-format-toggle:hover::before { filter: brightness(.58) contrast(1.12) saturate(.82); }
 .download-format-toggle:focus-visible {
   outline: 2px solid rgba(222,204,246,.9); outline-offset: 3px;
 }
-.download-format-chevron { font-size: 17px; margin-left: 18px; color: #e6dff0; }
+.download-format-chevron { font-size: 15px; margin-left: 14px; color: #e6dff0; }
+
+/* The menu stays in document flow and expands below the selector. */
 .download-format-menu {
-  position: absolute; top: calc(100% - 5px); left: 3%; width: 94%;
+  position: relative; top: auto; left: auto; width: 100%;
   z-index: 10; box-sizing: border-box; isolation: isolate;
-  display: grid; gap: 8px; padding: 19px 25px 22px;
+  display: grid; gap: 7px; padding: 13px 18px 15px; margin-top: 5px;
 }
 .download-format-menu::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: url("windowHSmallVMed.png") center / 100% 100% no-repeat;
-  filter: brightness(.46) contrast(1.14) saturate(.78);
+  border: 18px solid transparent;
+  border-image-source: url("windowHSmallVMed.png");
+  border-image-slice: 150 fill;
+  border-image-width: 18px;
+  border-image-repeat: stretch;
+  filter: brightness(.46) contrast(1.12) saturate(.78);
 }
 .download-format-menu[hidden] { display: none !important; }
 .download-format-option {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  width: 100%; min-height: 46px; padding: 8px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 44px; padding: 7px 13px;
   border: 0; border-radius: 8px;
   background: url("dark-stone-bar.png") center / 100% 100% no-repeat;
-  color: #f5f2f7; font: inherit; font-size: 19px; text-align: left;
+  color: #f5f2f7; font: inherit; font-size: 18px; text-align: left;
   text-shadow: 0 1px 3px rgba(0,0,0,.8); cursor: pointer;
 }
 .download-format-option small {
-  color: #d2cbd9; font-size: 12px; white-space: nowrap;
+  color: #d2cbd9; font-size: 11px; white-space: nowrap;
 }
 .download-format-option:hover,
 .download-format-option:focus-visible,
@@ -226,9 +236,10 @@ a { color: inherit; }
   outline: 1px solid rgba(215,194,242,.45); outline-offset: -2px;
 }
 @media (max-width: 420px) {
-  .download-format-toggle { min-height: 60px; padding-inline: 22px; font-size: 19px; }
-  .download-format-menu { padding: 16px 20px 18px; }
-  .download-format-option { min-height: 42px; font-size: 17px; }
+  .download-format-picker { width: min(100%, 320px); }
+  .download-format-toggle { min-height: 54px; padding-inline: 21px; font-size: 18px; }
+  .download-format-menu { padding: 12px 15px 14px; }
+  .download-format-option { min-height: 40px; font-size: 16px; }
   .download-format-option small { font-size: 10px; }
 }
 .credits-card { width: min(100%, 690px); margin: 6px auto 0; min-height: 350px; padding: 28px 44px 38px; }
