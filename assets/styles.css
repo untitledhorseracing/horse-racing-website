@@ -77,11 +77,14 @@ a { color: inherit; }
 .home-left { min-width: 0; position: relative; z-index: 1; }
 .video-frame {
   position: relative; width: 96.3%; margin-left: 1.2%; margin-top: -16px; aspect-ratio: 820 / 423;
-  background: none; filter: drop-shadow(0 8px 10px rgba(0,0,0,.28)); isolation: isolate;
+  background:
+    radial-gradient(ellipse at 48% 48%, rgba(83, 59, 106, .42) 0%, rgba(47, 36, 64, .34) 52%, rgba(24, 25, 39, .2) 100%),
+    linear-gradient(135deg, #393044 0%, #272536 45%, #373044 100%);
+  filter: drop-shadow(0 8px 10px rgba(0,0,0,.28)); isolation: isolate;
 }
 .video-slot {
   /* Keep the player inside the visible opening so the native controls cannot sit under the frame. */
-  position: absolute; left: 3.5%; top: 10.5%; width: 91.7%; height: 74%;
+  position: absolute; left: 4.5%; top: 10.5%; width: 90.7%; height: 74%;
   overflow: hidden; border-radius: 1.4% / 3%; background: rgba(9,8,13,.85);
   display: grid; place-items: center; z-index: 3;
 }
