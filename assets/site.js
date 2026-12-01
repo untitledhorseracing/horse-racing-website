@@ -20,6 +20,7 @@
     video.controls = false;
     video.playsInline = true;
     video.preload = "metadata";
+    video.volume = 0.8;
     video.src = config.INTRO_VIDEO_FILE;
 
     const controls = document.createElement("div");
