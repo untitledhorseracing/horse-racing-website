@@ -202,9 +202,9 @@ a { color: inherit; }
 }
 .download-format-chevron {
   display: grid; place-items: center;
-  flex: 0 0 32px; width: 32px; height: 32px;
+  flex: 0 0 auto; width: auto; height: auto;
   margin-left: 12px; color: #3b3540; font-size: 13px;
-  background: url("windowHSmallVSmall.png") center / 32px 32px no-repeat;
+  background: none;
 }
 
 /* Menu uses the vertical clay window as a 9-slice frame, not a tinted square. */
@@ -250,7 +250,7 @@ a { color: inherit; }
 @media (max-width: 420px) {
   .download-format-picker { width: min(100%, 270px); }
   .download-format-toggle { height: 51px; padding-inline: 20px; font-size: 17px; }
-  .download-format-chevron { flex-basis: 29px; width: 29px; height: 29px; background-size: 29px 29px; }
+  .download-format-chevron { margin-left: 10px; }
   .download-format-menu { padding: 15px 15px 16px; border-width: 17px; border-image-width: 17px; }
   .download-format-option { height: 42px; padding-inline: 14px; font-size: 15px; }
   .download-format-option small { font-size: 9px; }
