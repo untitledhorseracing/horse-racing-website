@@ -77,10 +77,18 @@ a { color: inherit; }
 .home-left { min-width: 0; position: relative; z-index: 1; }
 .video-frame {
   position: relative; width: 96.3%; margin-left: 1.2%; margin-top: -16px; aspect-ratio: 820 / 423;
-  background:
-    radial-gradient(ellipse at 48% 48%, rgba(101, 73, 134, .52) 0%, rgba(57, 43, 75, .38) 55%, rgba(24, 25, 39, .18) 100%),
-    linear-gradient(135deg, #40364d 0%, #282535 48%, #3b3347 100%);
+  background: transparent;
   filter: drop-shadow(0 8px 10px rgba(0,0,0,.28)); isolation: isolate;
+}
+.video-frame::before {
+  content: ""; position: absolute; inset: -7% -6%;
+  z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center,
+    rgba(117, 83, 154, .34) 0%,
+    rgba(83, 62, 116, .22) 38%,
+    rgba(58, 47, 83, .10) 58%,
+    transparent 76%);
+  filter: blur(17px);
 }
 .video-frame::before {
   content: ""; position: absolute; inset: 1.5% 1.5% 1%;
@@ -89,10 +97,10 @@ a { color: inherit; }
   filter: blur(16px); pointer-events: none;
 }
 .video-slot {
-  /* These percentages match the inner opening of video-frame-overlay.png (820 × 423). */
-  position: absolute; left: 6.5%; top: 11%; width: 87%; height: 79%;
+  /* Fit the video inside the frame opening; keep the stone artwork above the player. */
+  position: absolute; left: 6.5%; top: 10.5%; width: 87%; height: 80%;
   overflow: hidden; border-radius: 1.4% / 3%; background: rgba(9,8,13,.85);
-  display: grid; place-items: center; z-index: 3;
+  display: grid; place-items: center; z-index: 1;
 }
 .video-slot iframe, .video-slot video { display: block; width: 100%; height: 100%; border: 0; }
 .video-slot video.video-backdrop {
@@ -104,7 +112,11 @@ a { color: inherit; }
   position: relative; z-index: 1; object-fit: contain; object-position: center center;
   background: transparent;
 }
-.video-frame-overlay { position: absolute; inset: 0; display: block; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.video-frame-overlay {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  z-index: 2; pointer-events: none;
+  filter: drop-shadow(0 0 8px rgba(117, 83, 154, .22));
+}
 .video-placeholder { max-width: 330px; padding: 22px; color: #e6e1eb; text-align: center; font-size: clamp(18px, 2.8vw, 27px); line-height: 1.35; }
 .video-placeholder small { display: block; margin-top: 10px; color: #aaa4b3; font-size: 13px; }
 .explosion-scene { position: absolute; left: 0; top: 282px; width: 490px; aspect-ratio: 245 / 199; margin: 0; z-index: 0; pointer-events: none; }
