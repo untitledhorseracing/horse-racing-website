@@ -174,72 +174,85 @@ a { color: inherit; }
 .download-meta p { margin: 0; }
 .download-horse { position: absolute; width: 110px; right: 40px; bottom: 24px; }
 .download-footnote { margin: 18px 22px 0; color: #bdb7c5; font-size: 14px; line-height: 1.4; }
-/* Download format selector */
+/* Download format selector: clay atlas sprite + framed dropdown panel */
 .download-format-picker {
   position: relative; z-index: 8;
-  width: min(100%, 280px); margin: 16px auto 0;
+  width: min(100%, 300px); margin: 22px auto 0;
 }
 .download-format-toggle {
   position: relative; isolation: isolate;
   display: flex; align-items: center; justify-content: space-between;
-  width: 100%; min-height: 56px; padding: 0 21px;
-  border: 0; color: #fff; background: rgba(29, 25, 36, .96);
-  font: inherit; font-size: 19px; text-shadow: 0 2px 4px rgba(0,0,0,.8);
+  width: 100%; height: 55px; padding: 0 24px;
+  border: 0; color: #39343d; background: transparent;
+  font: inherit; font-size: 19px; font-weight: 600;
+  text-shadow: 0 1px 1px rgba(255,255,255,.45);
   cursor: pointer;
 }
 .download-format-toggle::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  border: 16px solid transparent;
-  border-image-source: url("windowHSmallVSmall.png");
-  border-image-slice: 7%;
-  border-image-width: 16px;
-  border-image-repeat: round;
-  filter: brightness(.48) contrast(1.12) saturate(.78);
+  background-image: url("uiAtlas.png");
+  background-repeat: no-repeat;
+  /* Crops the long horizontal clay button from the atlas without scaling its corners. */
+  background-size: 375px 375px;
+  background-position: -16.5px -74.7px;
 }
-.download-format-toggle:hover::before { filter: brightness(.58) contrast(1.12) saturate(.82); }
+.download-format-toggle:hover { filter: brightness(1.04); }
 .download-format-toggle:focus-visible {
   outline: 2px solid rgba(222,204,246,.9); outline-offset: 3px;
 }
-.download-format-chevron { font-size: 14px; margin-left: 12px; color: #e6dff0; }
+.download-format-chevron {
+  display: grid; place-items: center;
+  flex: 0 0 32px; width: 32px; height: 32px;
+  margin-left: 12px; color: #3b3540; font-size: 13px;
+  background: url("windowHSmallVSmall.png") center / 32px 32px no-repeat;
+}
 
+/* Menu uses the vertical clay window as a 9-slice frame, not a tinted square. */
 .download-format-menu {
   position: relative; top: auto; left: auto; width: 100%;
   z-index: 10; box-sizing: border-box; isolation: isolate;
-  display: grid; gap: 8px; padding: 17px 19px 18px; margin-top: 7px;
-  background: rgba(26, 23, 33, .96);
-}
-.download-format-menu::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
+  display: grid; gap: 7px; padding: 18px 18px 19px; margin-top: 8px;
+  background: transparent;
   border: 20px solid transparent;
   border-image-source: url("windowHSmallVMed.png");
-  border-image-slice: 7%;
+  border-image-slice: 18%;
   border-image-width: 20px;
-  border-image-repeat: round;
-  filter: brightness(.46) contrast(1.12) saturate(.78);
+  border-image-repeat: stretch;
 }
 .download-format-menu[hidden] { display: none !important; }
 .download-format-option {
+  position: relative; isolation: isolate;
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  width: 100%; min-height: 42px; padding: 7px 12px;
-  border: 1px solid rgba(226, 216, 239, .13); border-radius: 7px;
-  background: linear-gradient(180deg, rgba(91, 82, 103, .42), rgba(40, 35, 49, .88));
-  color: #f5f2f7; font: inherit; font-size: 17px; text-align: left;
-  text-shadow: 0 1px 3px rgba(0,0,0,.8); cursor: pointer;
+  width: 100%; height: 46px; padding: 0 18px;
+  border: 0; background: transparent;
+  color: #39343d; font: inherit; font-size: 17px; font-weight: 600;
+  text-align: left; text-shadow: 0 1px 1px rgba(255,255,255,.45);
+  cursor: pointer;
+}
+.download-format-option::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-image: url("uiAtlas.png");
+  background-repeat: no-repeat;
+  /* Same atlas button, reduced proportionally for the two format rows. */
+  background-size: 313px 313px;
+  background-position: -13.8px -62.5px;
 }
 .download-format-option small {
-  color: #d2cbd9; font-size: 10px; white-space: nowrap;
+  color: #554e59; font-size: 10px; font-weight: 500;
+  white-space: nowrap;
 }
 .download-format-option:hover,
 .download-format-option:focus-visible,
 .download-format-option.is-selected {
-  background: linear-gradient(180deg, rgba(122, 103, 143, .62), rgba(55, 46, 68, .96));
-  outline: 1px solid rgba(215,194,242,.45); outline-offset: -2px;
+  filter: brightness(1.06);
+  outline: 2px solid rgba(89,75,100,.35); outline-offset: -3px;
 }
 @media (max-width: 420px) {
-  .download-format-picker { width: min(100%, 250px); }
-  .download-format-toggle { min-height: 52px; padding-inline: 18px; font-size: 17px; }
-  .download-format-menu { padding: 15px 16px 16px; }
-  .download-format-option { min-height: 39px; font-size: 15px; }
+  .download-format-picker { width: min(100%, 270px); }
+  .download-format-toggle { height: 51px; padding-inline: 20px; font-size: 17px; }
+  .download-format-chevron { flex-basis: 29px; width: 29px; height: 29px; background-size: 29px 29px; }
+  .download-format-menu { padding: 15px 15px 16px; border-width: 17px; border-image-width: 17px; }
+  .download-format-option { height: 42px; padding-inline: 14px; font-size: 15px; }
   .download-format-option small { font-size: 9px; }
 }
 .credits-card { width: min(100%, 690px); margin: 6px auto 0; min-height: 350px; padding: 28px 44px 38px; }
