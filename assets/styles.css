@@ -199,7 +199,7 @@ a { color: inherit; }
 .download-format-chevron { font-size: 17px; margin-left: 18px; color: #e6dff0; }
 .download-format-menu {
   position: absolute; top: calc(100% - 5px); left: 3%; width: 94%;
-  z-index: 10; box-sizing: border-box;
+  z-index: 10; box-sizing: border-box; isolation: isolate;
   display: grid; gap: 8px; padding: 19px 25px 22px;
 }
 .download-format-menu::before {
