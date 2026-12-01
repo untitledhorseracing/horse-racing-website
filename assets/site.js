@@ -13,13 +13,45 @@
   // Show the locally hosted intro MP4, if one has been supplied.
   const videoSlot = document.querySelector("[data-video-slot]");
   if (videoSlot && config.INTRO_VIDEO_FILE) {
+    // The background fills the wide frame; the foreground keeps the entire 4:3 clip visible.
+    const backdrop = document.createElement("video");
+    backdrop.className = "video-backdrop";
+    backdrop.muted = true;
+    backdrop.playsInline = true;
+    backdrop.preload = "auto";
+    backdrop.setAttribute("aria-hidden", "true");
+    backdrop.tabIndex = -1;
+    backdrop.src = config.INTRO_VIDEO_FILE;
+
     const video = document.createElement("video");
+    video.className = "video-main";
     video.title = "Game introduction video";
     video.controls = true;
+    video.autoplay = false;
     video.playsInline = true;
-    video.preload = "metadata";
+    video.preload = "auto";
+    video.pause();
     video.src = config.INTRO_VIDEO_FILE;
-    videoSlot.replaceChildren(video);
+
+    const syncBackdrop = () => {
+      if (Number.isFinite(video.currentTime) &&
+          Math.abs(backdrop.currentTime - video.currentTime) > 0.25) {
+        try { backdrop.currentTime = video.currentTime; } catch (_) {}
+      }
+    };
+
+    video.addEventListener("loadedmetadata", syncBackdrop);
+    backdrop.addEventListener("loadedmetadata", syncBackdrop);
+    video.addEventListener("play", () => {
+      syncBackdrop();
+      backdrop.play().catch(() => {});
+    });
+    video.addEventListener("pause", () => backdrop.pause());
+    video.addEventListener("seeking", syncBackdrop);
+    video.addEventListener("timeupdate", syncBackdrop);
+    video.addEventListener("ended", () => backdrop.pause());
+
+    videoSlot.replaceChildren(backdrop, video);
     videoSlot.classList.add("has-video");
   }
 
