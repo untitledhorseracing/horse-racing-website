@@ -206,13 +206,16 @@ a { color: inherit; }
 }
 
 .download-format-menu {
-  position: relative; width: 100%; margin-top: 8px;
-  z-index: 10; isolation: isolate;
-  display: grid; gap: 7px; padding: 10px;
-  border: 30px solid transparent;
-  border-image: url("windowHSmallVMed.png") 40 30 / 30px round;
-  background: #6b6870;
-  background-clip: padding-box;
+  position: relative; isolation: isolate; width: 100%;
+  z-index: 10; display: grid; gap: 8px;
+  margin-top: 12px; padding: 26px 22px;
+  background: none; border: 0;
+}
+.download-format-menu::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  /* Compensate for the slab image's transparent outer margins. */
+  inset: -3.3% -16% -7.7% -6%;
+  background: url("windowHSmallVMed.png") center / 100% 100% no-repeat;
 }
 .download-format-menu[hidden] { display: none !important; }
 .download-format-option {
@@ -238,7 +241,7 @@ a { color: inherit; }
   .download-format-picker { width: min(100%, 270px); }
   .download-format-toggle { height: 51px; padding-inline: 20px; font-size: 17px; }
   .download-format-chevron { margin-left: 10px; }
-  .download-format-menu { padding: 15px 15px 16px; border-width: 24px; border-image-width: 24px; }
+  .download-format-menu { padding: 22px 16px; }
   .download-format-option { height: 42px; padding-inline: 14px; font-size: 15px; }
   .download-format-option small { font-size: 9px; }
 }
