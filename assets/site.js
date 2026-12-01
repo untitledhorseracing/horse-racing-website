@@ -14,12 +14,13 @@
   const videoSlot = document.querySelector("[data-video-slot]");
   if (videoSlot && config.INTRO_VIDEO_EMBED_URL) {
     const frame = document.createElement("iframe");
-    frame.src = config.INTRO_VIDEO_EMBED_URL;
     frame.title = "Game introduction video";
     frame.loading = "lazy";
     frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
     frame.allowFullscreen = true;
     frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    frame.src = config.INTRO_VIDEO_EMBED_URL;
     videoSlot.replaceChildren(frame);
     videoSlot.classList.add("has-video");
   }
