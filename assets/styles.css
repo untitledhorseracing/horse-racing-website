@@ -174,55 +174,72 @@ a { color: inherit; }
 .download-meta p { margin: 0; }
 .download-horse { position: absolute; width: 110px; right: 40px; bottom: 24px; }
 .download-footnote { margin: 18px 22px 0; color: #bdb7c5; font-size: 14px; line-height: 1.4; }
-/* Download format selector: atlas buttons + filled framed menu */
+/* Download format selector: standalone clay 9-slice assets */
 .download-format-picker {
+  --hue: 0deg; --sat: 0; --bright: 1;
   position: relative; z-index: 8;
   width: min(100%, 300px); margin: 22px auto 0;
 }
+.download-format-picker.tint-green { --hue: 70deg; --sat: 1.6; --bright: .95; }
+.download-format-picker.tint-blue { --hue: 150deg; --sat: 1.4; --bright: 1; }
+
 .download-format-toggle {
   position: relative; isolation: isolate;
   display: flex; align-items: center; justify-content: space-between;
   width: 100%; height: 55px; padding: 0 24px;
-  border: 0; color: #39343d; background: transparent;
+  border: 0; color: #39343d; background: none;
   font: inherit; font-size: 19px; font-weight: 600;
   text-shadow: 0 1px 1px rgba(255,255,255,.45);
   cursor: pointer;
 }
-/* Shared atlas crop: wide clay button, mapped to each element's dimensions. */
+
+/* 9-slice + tint, painted behind the content so text stays untinted */
+.download-format-toggle::before,
+.download-format-option::before,
+.download-format-menu::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  background: none;
+  border-style: solid; border-color: transparent;
+  filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright))
+          drop-shadow(0 3px 3px rgba(0,0,0,.35));
+}
 .download-format-toggle::before,
 .download-format-option::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  background: url("uiAtlas.png") no-repeat;
-  background-size: 124.88% 682.7%;
-  background-position: 22.06% 23.46%;
+  inset: 0;
+  border-width: 0; border-image: url("ui-button.png") 28 fill / 22px stretch;
+  border-width: 22px;
 }
-.download-format-toggle:hover { filter: brightness(1.04); }
-.download-format-toggle:focus-visible { outline: none; filter: brightness(1.12); }
+
+.download-format-menu::before {
+  inset: -4px;
+  border-width: 34px;
+  border-image: url("ui-panel.png") 60 fill / 34px stretch;
+}
+
+.download-format-toggle, .download-format-option { background: none; }
+.download-format-toggle:focus-visible,
+.download-format-option:focus-visible { outline: none; }
+.download-format-toggle:hover::before,
+.download-format-option:hover::before { --bright: 1.12; }
+.download-format-option.is-selected::before { --bright: 1.2; }
+
 .download-format-chevron {
   display: grid; place-items: center;
   flex: 0 0 auto; width: auto; height: auto;
   margin-left: 12px; color: #3b3540; font-size: 13px;
   background: none;
 }
-
 .download-format-menu {
-  position: relative; isolation: isolate; width: 100%;
-  z-index: 10; display: grid; gap: 8px;
-  margin-top: 12px; padding: 26px 22px;
+  position: relative; isolation: isolate; width: 100%; z-index: 10;
+  display: grid; gap: 8px; margin-top: 12px; padding: 26px 22px;
   background: none; border: 0;
-}
-.download-format-menu::before {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  /* Compensate for the slab image's transparent outer margins. */
-  inset: -3.3% -16% -7.7% -6%;
-  background: url("windowHSmallVMed.png") center / 100% 100% no-repeat;
 }
 .download-format-menu[hidden] { display: none !important; }
 .download-format-option {
   position: relative; isolation: isolate;
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   width: 100%; height: 46px; padding: 0 18px;
-  border: 0; background: transparent;
+  border: 0; background: none;
   color: #39343d; font: inherit; font-size: 17px; font-weight: 600;
   text-align: left; text-shadow: 0 1px 1px rgba(255,255,255,.45);
   cursor: pointer;
@@ -230,12 +247,6 @@ a { color: inherit; }
 .download-format-option small {
   color: #554e59; font-size: 10px; font-weight: 500;
   white-space: nowrap;
-}
-.download-format-option:hover,
-.download-format-option:focus-visible { outline: none; filter: brightness(1.1); }
-.download-format-option.is-selected {
-  outline: none;
-  filter: brightness(1.18) drop-shadow(0 0 3px rgba(255,255,255,.35));
 }
 @media (max-width: 420px) {
   .download-format-picker { width: min(100%, 270px); }
