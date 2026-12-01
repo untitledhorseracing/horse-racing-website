@@ -10,18 +10,16 @@
     }
   });
 
-  // Show the configured intro video, if one has been supplied.
+  // Show the locally hosted intro MP4, if one has been supplied.
   const videoSlot = document.querySelector("[data-video-slot]");
-  if (videoSlot && config.INTRO_VIDEO_EMBED_URL) {
-    const frame = document.createElement("iframe");
-    frame.title = "Game introduction video";
-    frame.loading = "lazy";
-    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-    frame.src = config.INTRO_VIDEO_EMBED_URL;
-    videoSlot.replaceChildren(frame);
+  if (videoSlot && config.INTRO_VIDEO_FILE) {
+    const video = document.createElement("video");
+    video.title = "Game introduction video";
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.src = config.INTRO_VIDEO_FILE;
+    videoSlot.replaceChildren(video);
     videoSlot.classList.add("has-video");
   }
 
