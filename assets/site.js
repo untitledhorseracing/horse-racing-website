@@ -10,49 +10,137 @@
     }
   });
 
-  // Show the locally hosted intro MP4, if one has been supplied.
+  // Build an always-visible MP4 player with controls positioned inside the frame.
   const videoSlot = document.querySelector("[data-video-slot]");
   if (videoSlot && config.INTRO_VIDEO_FILE) {
-    // The background fills the wide frame; the foreground keeps the entire 4:3 clip visible.
-    const backdrop = document.createElement("video");
-    backdrop.className = "video-backdrop";
-    backdrop.muted = true;
-    backdrop.playsInline = true;
-    backdrop.preload = "auto";
-    backdrop.setAttribute("aria-hidden", "true");
-    backdrop.tabIndex = -1;
-    backdrop.src = config.INTRO_VIDEO_FILE;
-
     const video = document.createElement("video");
     video.className = "video-main";
     video.title = "Game introduction video";
-    video.controls = true;
     video.autoplay = false;
+    video.controls = false;
     video.playsInline = true;
-    video.preload = "auto";
-    video.pause();
+    video.preload = "metadata";
     video.src = config.INTRO_VIDEO_FILE;
 
-    const syncBackdrop = () => {
-      if (Number.isFinite(video.currentTime) &&
-          Math.abs(backdrop.currentTime - video.currentTime) > 0.25) {
-        try { backdrop.currentTime = video.currentTime; } catch (_) {}
-      }
+    const controls = document.createElement("div");
+    controls.className = "video-controls";
+
+    const seek = document.createElement("input");
+    seek.className = "video-seek";
+    seek.type = "range";
+    seek.min = "0";
+    seek.max = "1000";
+    seek.step = "1";
+    seek.value = "0";
+    seek.setAttribute("aria-label", "Seek video");
+
+    const row = document.createElement("div");
+    row.className = "video-control-row";
+
+    const playButton = document.createElement("button");
+    playButton.className = "video-control-button";
+    playButton.type = "button";
+    playButton.textContent = "▶";
+    playButton.setAttribute("aria-label", "Play video");
+
+    const time = document.createElement("span");
+    time.className = "video-time";
+    time.textContent = "0:00 / 0:00";
+
+    const spacer = document.createElement("span");
+    spacer.className = "video-control-spacer";
+
+    const muteButton = document.createElement("button");
+    muteButton.className = "video-control-button";
+    muteButton.type = "button";
+    muteButton.textContent = "🔊";
+    muteButton.setAttribute("aria-label", "Mute video");
+
+    const volume = document.createElement("input");
+    volume.className = "video-volume";
+    volume.type = "range";
+    volume.min = "0";
+    volume.max = "1";
+    volume.step = "0.05";
+    volume.value = "0.8";
+    volume.setAttribute("aria-label", "Volume");
+
+    const fullscreenButton = document.createElement("button");
+    fullscreenButton.className = "video-control-button";
+    fullscreenButton.type = "button";
+    fullscreenButton.textContent = "⛶";
+    fullscreenButton.setAttribute("aria-label", "Fullscreen");
+
+    const formatTime = (value) => {
+      if (!Number.isFinite(value)) return "0:00";
+      const seconds = Math.floor(value);
+      const minutes = Math.floor(seconds / 60);
+      return minutes + ":" + String(seconds % 60).padStart(2, "0");
     };
 
-    video.addEventListener("loadedmetadata", syncBackdrop);
-    backdrop.addEventListener("loadedmetadata", syncBackdrop);
-    video.addEventListener("play", () => {
-      syncBackdrop();
-      backdrop.play().catch(() => {});
-    });
-    video.addEventListener("pause", () => backdrop.pause());
-    video.addEventListener("seeking", syncBackdrop);
-    video.addEventListener("timeupdate", syncBackdrop);
-    video.addEventListener("ended", () => backdrop.pause());
+    const updateTime = () => {
+      const duration = Number.isFinite(video.duration) ? video.duration : 0;
+      time.textContent = formatTime(video.currentTime) + " / " + formatTime(duration);
+      seek.value = duration > 0 ? String(Math.round((video.currentTime / duration) * 1000)) : "0";
+    };
 
-    videoSlot.replaceChildren(backdrop, video);
+    const updatePlayButton = () => {
+      const playing = !video.paused && !video.ended;
+      playButton.textContent = playing ? "Ⅱ" : "▶";
+      playButton.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+    };
+
+    playButton.addEventListener("click", () => {
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    });
+    video.addEventListener("click", () => {
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    });
+    video.addEventListener("play", updatePlayButton);
+    video.addEventListener("pause", updatePlayButton);
+    video.addEventListener("ended", updatePlayButton);
+    video.addEventListener("loadedmetadata", updateTime);
+    video.addEventListener("durationchange", updateTime);
+    video.addEventListener("timeupdate", updateTime);
+
+    seek.addEventListener("input", () => {
+      if (Number.isFinite(video.duration) && video.duration > 0) {
+        video.currentTime = (Number(seek.value) / 1000) * video.duration;
+      }
+    });
+    muteButton.addEventListener("click", () => {
+      video.muted = !video.muted;
+      muteButton.textContent = video.muted || video.volume === 0 ? "🔇" : "🔊";
+      muteButton.setAttribute("aria-label", video.muted ? "Unmute video" : "Mute video");
+    });
+    volume.addEventListener("input", () => {
+      video.volume = Number(volume.value);
+      video.muted = video.volume === 0;
+      muteButton.textContent = video.muted ? "🔇" : "🔊";
+      muteButton.setAttribute("aria-label", video.muted ? "Unmute video" : "Mute video");
+    });
+    fullscreenButton.addEventListener("click", async () => {
+      try {
+        if (document.fullscreenElement === videoSlot) await document.exitFullscreen();
+        else if (videoSlot.requestFullscreen) await videoSlot.requestFullscreen();
+      } catch (error) {
+        console.error("Could not enter video fullscreen:", error);
+      }
+    });
+    document.addEventListener("fullscreenchange", () => {
+      const active = document.fullscreenElement === videoSlot;
+      fullscreenButton.textContent = active ? "⛶" : "⛶";
+      fullscreenButton.setAttribute("aria-label", active ? "Exit fullscreen" : "Fullscreen");
+    });
+
+    row.append(playButton, time, spacer, muteButton, volume, fullscreenButton);
+    controls.append(seek, row);
+    videoSlot.replaceChildren(video, controls);
     videoSlot.classList.add("has-video");
+    updatePlayButton();
+    updateTime();
   }
 
   // The Play page loads the website-hosted game files.
