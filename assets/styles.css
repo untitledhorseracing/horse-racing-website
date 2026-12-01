@@ -198,7 +198,7 @@ a { color: inherit; }
 }
 .download-format-toggle:hover { filter: brightness(1.04); }
 .download-format-toggle:focus-visible {
-  outline: 2px solid rgba(222,204,246,.9); outline-offset: 3px;
+  outline: 2px solid rgba(190,184,198,.9); outline-offset: 3px;
 }
 .download-format-chevron {
   display: grid; place-items: center;
@@ -245,7 +245,7 @@ a { color: inherit; }
 .download-format-option:focus-visible,
 .download-format-option.is-selected {
   filter: brightness(1.06);
-  outline: 2px solid rgba(89,75,100,.35); outline-offset: -3px;
+  outline: 2px solid rgba(76,72,80,.38); outline-offset: -3px;
 }
 @media (max-width: 420px) {
   .download-format-picker { width: min(100%, 270px); }
