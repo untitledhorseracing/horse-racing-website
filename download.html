@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171421">
   <title>download | untitled horse racing game</title>
-  <link rel="stylesheet" href="assets/styles.css">
-  <script src="assets/site-config.js?v=20261201-html-release"></script>
-  <script defer src="assets/site.js"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=20261201-download-dropdown">
+  <script src="assets/site-config.js?v=20261201-download-dropdown"></script>
+  <script defer src="assets/site.js?v=20261201-download-dropdown"></script>
 </head>
 <body>
   <div class="site-shell">
@@ -20,6 +20,23 @@
     </header>
     <main class="page-content">
       <section class="stone-card download-card">
+        <div class="download-format-picker" data-download-format-picker>
+          <button class="download-format-toggle" type="button"
+            data-download-format-toggle aria-expanded="false" aria-controls="download-format-menu">
+            <span data-download-format-current>HTML version</span>
+            <span class="download-format-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="download-format-menu" id="download-format-menu" data-download-format-menu hidden>
+            <button class="download-format-option is-selected" type="button"
+              data-download-format="html" aria-pressed="true">
+              <span>HTML</span><small>Single-file · 129.3 MB</small>
+            </button>
+            <button class="download-format-option" type="button"
+              data-download-format="zip" aria-pressed="false">
+              <span>ZIP</span><small>Packaged folder · 101.2 MB</small>
+            </button>
+          </div>
+        </div>
         <a class="download-action is-disabled" data-game-download href="#game-file-not-added" aria-disabled="true">
           <span class="button-label">game file not added yet</span>
         </a>
