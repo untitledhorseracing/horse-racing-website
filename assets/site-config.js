@@ -10,5 +10,5 @@ window.SITE_CONFIG = {
   GAME_DOWNLOAD_URL: "https://github.com/untitledhorseracing/horse-racing-website/releases/download/v.2.3.5/untitled-horse-racing-game.zip",
   GAME_VERSION: "v2.3.5",
   GAME_SIZE_LABEL: "ZIP download · 101.2 MB",
-  INTRO_VIDEO_EMBED_URL: ""
+  INTRO_VIDEO_EMBED_URL: "https://www.youtube.com/embed/w1avj-JLBNE"
 };
