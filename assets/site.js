@@ -176,29 +176,92 @@
     syncFullscreenButton();
   }
 
-  // Download the complete packaged game ZIP from the published GitHub Release.
+  // Download the selected HTML or ZIP release.
   const download = document.querySelector("[data-game-download]");
   if (download) {
-    const downloadUrl = config.GAME_DOWNLOAD_URL || config.GAME_FILE;
-    const ready = config.GAME_READY === true && Boolean(downloadUrl);
+    const picker = document.querySelector("[data-download-format-picker]");
+    const formatToggle = document.querySelector("[data-download-format-toggle]");
+    const formatMenu = document.querySelector("[data-download-format-menu]");
+    const currentFormat = document.querySelector("[data-download-format-current]");
+    const formatOptions = Array.from(document.querySelectorAll("[data-download-format]"));
+    const status = document.querySelector("[data-download-status]");
+    const formatMap = config.GAME_DOWNLOADS || {};
+    const ready = config.GAME_READY === true;
+    let selectedFormat = String(config.DEFAULT_GAME_FORMAT || "html").toLowerCase();
 
-    if (ready) {
-      download.href = downloadUrl;
+    const closeFormatMenu = () => {
+      if (!formatMenu || !formatToggle) return;
+      formatMenu.hidden = true;
+      formatToggle.setAttribute("aria-expanded", "false");
+    };
+
+    const applyFormat = (formatName) => {
+      const format = formatMap[formatName];
+      const fallbackUrl = formatName === "html" ? config.GAME_DOWNLOAD_URL : "";
+      const url = format && format.url ? format.url : fallbackUrl;
+      if (!ready || !url) {
+        download.href = "#game-file-not-added";
+        download.setAttribute("aria-disabled", "true");
+        download.classList.add("is-disabled");
+        download.querySelector(".button-label").textContent = "game file not added yet";
+        if (status) status.textContent = "This download format is not available.";
+        return;
+      }
+
+      selectedFormat = formatName;
+      download.href = url;
       download.removeAttribute("download");
       download.removeAttribute("aria-disabled");
       download.classList.remove("is-disabled");
-      download.querySelector(".button-label").textContent = "download game";
+      download.querySelector(".button-label").textContent =
+        (format && format.buttonLabel) || "download " + formatName.toUpperCase();
 
-      const status = document.querySelector("[data-download-status]");
-      if (status) status.textContent = config.GAME_SIZE_LABEL || "Game download ready";
+      if (status) {
+        status.textContent = (format && format.sizeLabel) ||
+          (formatName === "html" ? config.GAME_SIZE_LABEL : "Download ready");
+      }
+      if (currentFormat) {
+        currentFormat.textContent = (format && format.displayName) ||
+          formatName.toUpperCase() + " version";
+      }
+      formatOptions.forEach((option) => {
+        const selected = option.dataset.downloadFormat === selectedFormat;
+        option.classList.toggle("is-selected", selected);
+        option.setAttribute("aria-pressed", String(selected));
+      });
+    };
+
+    if (formatToggle && formatMenu && picker) {
+      formatToggle.addEventListener("click", () => {
+        const opening = formatMenu.hidden;
+        formatMenu.hidden = !opening;
+        formatToggle.setAttribute("aria-expanded", String(opening));
+      });
+      formatOptions.forEach((option) => {
+        option.addEventListener("click", () => {
+          applyFormat(String(option.dataset.downloadFormat || "html").toLowerCase());
+          closeFormatMenu();
+          formatToggle.focus();
+        });
+      });
+      document.addEventListener("click", (event) => {
+        if (!picker.contains(event.target)) closeFormatMenu();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && formatMenu && !formatMenu.hidden) {
+          closeFormatMenu();
+          formatToggle.focus();
+        }
+      });
+    }
+
+    if (ready) {
+      applyFormat(selectedFormat);
     } else {
       download.href = "#game-file-not-added";
       download.setAttribute("aria-disabled", "true");
       download.classList.add("is-disabled");
       download.querySelector(".button-label").textContent = "game file not added yet";
-      download.addEventListener("click", (event) => event.preventDefault());
-
-      const status = document.querySelector("[data-download-status]");
       if (status) status.textContent = "Add the packaged game download to enable downloads.";
     }
   }
