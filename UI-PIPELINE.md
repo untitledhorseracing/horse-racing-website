@@ -89,7 +89,7 @@ Example: a leaderboard row using the inset `well-h` art, tinted like the rest.
 .lb-row { --clay-img: url("ui/well-h.png"); --clay-slice: 14 fill; --clay-bw: 8px;
           position: relative; isolation: isolate; padding: 10px 16px; color: #fff; }
 ```
-   Panels with an inset surface also add `.lb-panel::after` to SHARED 2 and use the `well-box.png` 9-slice.
+   Panels use `panel-window.png` for the raised outer frame, `panel-floor.png` for the tiled recessed texture, and the `well-box.png` 9-slice for the black inner indent.
    If the piece sits outside a picker, give it tint values: `--hue:225deg; --sat:1.2; --bright:.30;`.
 4. **Hover/active** (optional): `.lb-row:hover::before { --bright: .34; }`
 5. **Responsive**: override `--clay-bw` and padding in the media query. Keep padding >= `--clay-bw` + 4px
@@ -137,9 +137,9 @@ in CSS, set `data-clay-bw` yourself or remove the script; it is a safeguard, not
 | `assets/ui/btn-long.png` | toggle buttons (slice 32, bw 17) |
 | `assets/ui/btn-med.png` | option rows (slice 23, bw 13) |
 | `assets/ui/btn-square.png` | chevron button (plain background) |
-| `assets/ui/panel-menu.png` | panel frame (slice 28 30 28 30, bw 26, no fill) |
-| `assets/ui/well-box.png` | black recessed surface (9-slice, used behind the panel content) |
-| `assets/ui/panel-floor.png` | optional seamless grain tile for future panels |
+| `assets/ui/panel-window.png` | custom window-Menus raised rim (slice 35 38 35 38, bw 30, no fill) |
+| `assets/ui/well-box.png` | black inset rim (9-slice, layered over the panel floor) |
+| `assets/ui/panel-floor.png` | tiled texture for the window-Menus recessed floor |
 | `assets/ui/bar-v.png`, `pip.png` | scrollbar track / thumb |
 | `assets/ui/btn-wide, fade, frame, checkmark, well-*.png` | spare atlas pieces for future UI |
 | `assets/ui/ui-manifest.json` | sizes and slice values of every exported piece |

@@ -303,7 +303,7 @@ a { color: inherit; }
 }
 .download-format-menu {
   position: relative; isolation: isolate; width: 100%; z-index: 10;
-  display: grid; gap: 8px; margin-top: 12px; padding: 32px 30px;
+  display: grid; gap: 8px; margin-top: 12px; padding: 42px 40px;
   background: transparent; border: 0;
 }
 .download-format-menu[hidden] { display: none !important; }
@@ -332,7 +332,7 @@ a { color: inherit; }
 .download-changelog-toggle::marker { content: ""; }
 .download-changelog {
   position: relative; isolation: isolate;
-  margin-top: 10px; padding: 34px 32px;
+  margin-top: 10px; padding: 42px 40px;
   color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.65); background: transparent;
 }
 .download-changelog-version { margin: 0 0 7px; color: #fff; font-size: 13px; font-weight: 700; }
@@ -350,7 +350,7 @@ a { color: inherit; }
   .download-format-picker, .download-changelog-picker { width: min(100%, 270px); }
   .download-format-toggle, .download-changelog-toggle { height: 51px; padding-inline: 20px; font-size: 17px; }
   .download-format-chevron, .download-changelog-chevron { margin-left: 10px; }
-  .download-format-menu, .download-changelog { padding: 28px 22px; }
+  .download-format-menu, .download-changelog { padding: 36px 30px; }
   .download-format-option { height: 42px; padding-inline: 14px; font-size: 15px; }
   .download-format-option small { font-size: 9px; }
   .download-changelog ul { font-size: 10px; }
