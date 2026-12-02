@@ -271,7 +271,7 @@ a { color: inherit; }
 .download-changelog-toggle { --clay-img: url("ui/btn-long.png");  --clay-slice: 32 fill; --clay-bw: 17px; }
 .download-format-option    { --clay-img: url("ui/btn-med.png");   --clay-slice: 23 fill; --clay-bw: 13px; }
 .download-format-menu,
-.download-changelog        { --clay-img: url("ui/panel-window.png"); --clay-slice: 35 38 35 38; --clay-bw: 38px;
+.download-changelog        { --clay-img: url("ui/panel-window.png"); --clay-slice: 35 38 35 38; --clay-bw: 46px;
                              --clay-floor: url("ui/panel-floor.png"); }
 
 /* ---- STATES ------------------------------------------------------------ */
