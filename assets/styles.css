@@ -249,12 +249,12 @@ a { color: inherit; }
   filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright))
           drop-shadow(0 3px 3px rgba(0,0,0,.35));
 }
-/* ---- SHARED 2: floor texture (panels only) ----------------------------- */
+/* ---- SHARED 2: recessed black indent surface (panels only) ------------- */
 .download-format-menu::after,
 .download-changelog::after {
-  content: ""; position: absolute; inset: 20px; z-index: -2; pointer-events: none;
-  background: var(--clay-floor) 0 0 repeat;
-  filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright));
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  border: 18px solid transparent;
+  border-image: url("ui/well-box.png") 34 fill / 18px stretch;
 }
 /* ---- SHARED 3: square icon button behind chevrons ---------------------- */
 .download-format-chevron::before,
@@ -269,8 +269,7 @@ a { color: inherit; }
 .download-changelog-toggle { --clay-img: url("ui/btn-long.png");  --clay-slice: 32 fill; --clay-bw: 17px; }
 .download-format-option    { --clay-img: url("ui/btn-med.png");   --clay-slice: 23 fill; --clay-bw: 13px; }
 .download-format-menu,
-.download-changelog        { --clay-img: url("ui/panel-menu.png"); --clay-slice: 28 30 28 30; --clay-bw: 26px;
-                             --clay-floor: url("ui/panel-floor.png"); }
+.download-changelog        { --clay-img: url("ui/panel-menu.png"); --clay-slice: 28 30 28 30; --clay-bw: 26px; }
 
 /* ---- STATES ------------------------------------------------------------ */
 .download-format-toggle:hover::before,
