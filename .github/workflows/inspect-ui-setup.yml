@@ -1,0 +1,70 @@
+name: Inspect UI setup archive
+
+on:
+  push:
+    paths:
+      - ".github/workflows/inspect-ui-setup.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Extract and inspect the UI kit
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import struct, zipfile
+
+          archive = Path("uiSetup.zip")
+          out = Path("ui-setup-inspection")
+          out.mkdir(exist_ok=True)
+
+          with ZipFile(archive) as zf:
+              for item in zf.infolist():
+                  print(f"ZIP ENTRY: {item.filename} ({item.file_size} bytes)")
+                  if item.is_dir() or Path(item.filename).is_absolute() or ".." in Path(item.filename).parts:
+                      raise SystemExit(f"Unsafe ZIP path: {item.filename}")
+                  target = out / item.filename
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(zf.read(item))
+
+          for image in sorted(out.glob("*.png")):
+              data = image.read_bytes()
+              if data[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+                  raise SystemExit(f"Invalid PNG: {image.name}")
+              width, height = struct.unpack(">II", data[16:24])
+              print(f"PNG: {image.name} — {width} x {height}")
+
+          script = out / "build_ui_atlas.py"
+          if script.exists():
+              print("\\n===== build_ui_atlas.py (review only; not executed) =====")
+              print(script.read_text(encoding="utf-8"))
+          PY
+
+      - name: Create extracted-assets archive
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          root = Path("ui-setup-inspection")
+          with ZipFile("ui-setup-extracted.zip", "w", ZIP_DEFLATED) as zf:
+              for file in root.rglob("*"):
+                  if file.is_file():
+                      zf.write(file, file.relative_to(root))
+          PY
+
+      - name: Upload extracted UI kit
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-setup-extracted
+          path: ui-setup-extracted.zip
+          if-no-files-found: error
+          retention-days: 3
