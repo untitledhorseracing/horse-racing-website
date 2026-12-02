@@ -267,6 +267,7 @@ a { color: inherit; }
   inset: -4px;
   border: 20px solid transparent;
   border-image: url("ui/ui-1.png") 43 fill / 20px stretch;
+  filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright));
 }
 
 .download-format-toggle, .download-format-option { background: none; }
@@ -292,14 +293,17 @@ a { color: inherit; }
   --bright: .30;
   position: relative; isolation: isolate; width: 100%; z-index: 10;
   display: grid; gap: 8px; margin-top: 12px; padding: 22px 20px;
-  background-color: rgba(27, 22, 38, .88);
-  background-image:
-    linear-gradient(rgba(32, 26, 45, .42), rgba(20, 17, 30, .48)),
-    url("ui/fade.png");
-  background-position: center, center top;
-  background-size: 100% 100%, 100% 56px;
-  background-repeat: no-repeat, repeat-y;
+  background: transparent;
   border: 0;
+}
+.download-format-menu::after {
+  content: "";
+  position: absolute;
+  inset: 16px 14px;
+  z-index: -2;
+  pointer-events: none;
+  background: url("windowHSmallVMed.png") center / cover no-repeat;
+  filter: sepia(1) hue-rotate(225deg) saturate(1.2) brightness(.30);
 }
 .download-format-menu[hidden] { display: none !important; }
 .download-format-option {
@@ -353,21 +357,23 @@ a { color: inherit; }
   max-height: min(44vh, 320px); overflow: auto;
   margin-top: 10px; padding: 22px 22px 20px;
   color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.65);
-  background-color: rgba(27, 22, 38, .88);
-  background-image:
-    linear-gradient(rgba(32, 26, 45, .42), rgba(20, 17, 30, .48)),
-    url("ui/fade.png");
-  background-position: center, center top;
-  background-size: 100% 100%, 100% 56px;
-  background-repeat: no-repeat, repeat-y;
+  background: transparent;
   scrollbar-width: thin; scrollbar-color: #a8a3b1 rgba(0,0,0,.18);
+}
+.download-changelog::after {
+  content: "";
+  position: absolute;
+  inset: 16px 14px;
+  z-index: -2;
+  pointer-events: none;
+  background: url("windowHSmallVMed.png") center / cover no-repeat;
+  filter: sepia(1) hue-rotate(225deg) saturate(1.2) brightness(.30);
 }
 .download-changelog::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   border: 20px solid transparent;
   border-image: url("ui/ui-1.png") 43 fill / 20px stretch;
-  filter: sepia(1) hue-rotate(225deg) saturate(1.2) brightness(var(--bright))
-          drop-shadow(0 4px 6px rgba(0,0,0,.3));
+  filter: sepia(1) hue-rotate(225deg) saturate(1.2) brightness(var(--bright));
 }
 .download-changelog::-webkit-scrollbar { width: 12px; }
 .download-changelog::-webkit-scrollbar-track {
