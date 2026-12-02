@@ -1,4 +1,4 @@
-name: Generate clay panel frame
+name: Generate clay panel frame from the existing atlas
 
 on:
   push:
