@@ -6,9 +6,10 @@
   <meta name="theme-color" content="#171421">
   <link rel="icon" type="image/png" href="assets/favicon.png?v=20261202">
   <title>download | untitled horse racing game</title>
-  <link rel="stylesheet" href="assets/styles.css?v=20261202-panel-dark-27">
+  <link rel="stylesheet" href="assets/styles.css?v=20261202-clay-pipeline-28">
   <script src="assets/site-config.js?v=20261201-download-dropdown-15"></script>
   <script defer src="assets/site.js?v=20261202-random-favicon-1"></script>
+  <script defer src="assets/clay-fit.js?v=20261202-clay-fit-1"></script>
 </head>
 <body>
   <div class="site-shell">
@@ -68,22 +69,13 @@
   <script>
     const version = document.getElementById('game-version');
     if (version && window.SITE_CONFIG?.GAME_VERSION) version.textContent = window.SITE_CONFIG.GAME_VERSION;
-
     const cl = document.querySelector('.download-changelog-picker');
     if (cl) {
       const sum = cl.querySelector('summary');
       const sync = () => sum.setAttribute('aria-expanded', cl.open);
-      cl.addEventListener('toggle', sync);
-      sync();
-      document.addEventListener('click', e => {
-        if (cl.open && !cl.contains(e.target)) cl.open = false;
-      });
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && cl.open) {
-          cl.open = false;
-          sum.focus();
-        }
-      });
+      cl.addEventListener('toggle', sync); sync();
+      document.addEventListener('click', e => { if (cl.open && !cl.contains(e.target)) cl.open = false; });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && cl.open) { cl.open = false; sum.focus(); } });
     }
   </script>
 </body>

@@ -222,91 +222,102 @@ a { color: inherit; }
 .download-meta p { margin: 0; }
 .download-horse { position: absolute; width: 110px; right: 40px; bottom: 24px; }
 .download-footnote { margin: 18px 22px 0; color: #bdb7c5; font-size: 14px; line-height: 1.4; }
-/* Download format selector: standalone clay 9-slice assets */
-.download-format-picker {
-  --hue: 225deg; --sat: 1.2; --bright: .30; /* tuned to site background #171421 */
-  position: relative; z-index: 8;
-  width: min(100%, 300px); margin: 22px auto 0;
-}
-.download-format-picker.tint-green { --hue: 70deg; --sat: 1.6; --bright: .95; }
-.download-format-picker.tint-blue { --hue: 150deg; --sat: 1.4; --bright: 1; }
+/* ==========================================================================
+   CLAY UI  (see UI-PIPELINE.md)
+   Every clay piece = a frame drawn by ::before (9-slice border-image)
+                    + optional floor texture drawn by ::after (tiled)
+   Both are tinted by --hue / --sat / --bright. Content stays untinted.
+   To add a new piece: add its selector to the three SHARED lists, then give it
+   its own variables block under "COMPONENTS".
+   ========================================================================== */
 
+/* ---- THEME: tint tuned to site background #171421 --------------------- */
+.download-format-picker,
+.download-changelog-picker { --hue: 225deg; --sat: 1.2; --bright: .30; }
+.download-format-picker.tint-green { --hue: 70deg;  --sat: 1.6; --bright: .95; }
+.download-format-picker.tint-blue  { --hue: 150deg; --sat: 1.4; --bright: 1; }
+
+/* ---- SHARED 1: frame (9-slice) ---------------------------------------- */
+.download-format-toggle::before,
+.download-format-option::before,
+.download-changelog-toggle::before,
+.download-format-menu::before,
+.download-changelog::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: var(--clay-bw) solid transparent;
+  border-image: var(--clay-img) var(--clay-slice) / var(--clay-bw) stretch;
+  filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright))
+          drop-shadow(0 3px 3px rgba(0,0,0,.35));
+}
+/* ---- SHARED 2: floor texture (panels only) ----------------------------- */
+.download-format-menu::after,
+.download-changelog::after {
+  content: ""; position: absolute; inset: 20px; z-index: -2; pointer-events: none;
+  background: var(--clay-floor) 0 0 repeat;
+  filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright));
+}
+/* ---- SHARED 3: square icon button behind chevrons ---------------------- */
+.download-format-chevron::before,
+.download-changelog-chevron::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("ui/btn-square.png") center / 100% 100% no-repeat;
+  filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright));
+}
+
+/* ---- COMPONENTS: image + slice (px of the PNG) + drawn border width ---- */
+.download-format-toggle,
+.download-changelog-toggle { --clay-img: url("ui/btn-long.png");  --clay-slice: 32 fill; --clay-bw: 17px; }
+.download-format-option    { --clay-img: url("ui/btn-med.png");   --clay-slice: 23 fill; --clay-bw: 13px; }
+.download-format-menu,
+.download-changelog        { --clay-img: url("ui/panel-menu.png"); --clay-slice: 28 30 28 30; --clay-bw: 26px;
+                             --clay-floor: url("ui/panel-floor.png"); }
+
+/* ---- STATES ------------------------------------------------------------ */
+.download-format-toggle:hover::before,
+.download-format-option:hover::before,
+.download-changelog-toggle:hover::before,
+.download-changelog-toggle:focus-visible::before { --bright: .34; }
+.download-format-option.is-selected::before { --bright: .36; }
+.download-format-toggle:focus-visible,
+.download-format-option:focus-visible,
+.download-changelog-toggle:focus-visible { outline: none; }
+
+/* ---- Format picker ----------------------------------------------------- */
+.download-format-picker { position: relative; z-index: 8; width: min(100%, 300px); margin: 22px auto 0; }
 .download-format-toggle {
-  --bright: .30;
   position: relative; isolation: isolate;
   display: flex; align-items: center; justify-content: space-between;
   width: 100%; height: 55px; padding: 0 24px;
   border: 0; color: #fff; background: none;
   font: inherit; font-size: 19px; font-weight: 600;
-  text-shadow: 0 1px 2px rgba(0,0,0,.65);
-  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0,0,0,.65); cursor: pointer;
 }
-
-/* 9-slice + tint, painted behind the content so text stays untinted */
-.download-format-toggle::before,
-.download-format-option::before {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  background: none;
-  border-style: solid; border-color: transparent;
-  filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright))
-          drop-shadow(0 3px 3px rgba(0,0,0,.35));
-}
-.download-format-toggle::before {
-  inset: 0;
-  border-width: 17px;
-  border-image: url("ui/btn-long.png") 32 fill / 17px stretch;
-}
-.download-format-option::before {
-  inset: 0;
-  border-width: 13px;
-  border-image: url("ui/btn-med.png") 23 fill / 13px stretch;
-}
-
-.download-format-toggle, .download-format-option { background: none; }
-.download-format-toggle:focus-visible,
-.download-format-option:focus-visible { outline: none; }
-.download-format-toggle:hover::before,
-.download-format-option:hover::before { --bright: .34; }
-.download-format-option.is-selected::before { --bright: .36; }
-
-.download-format-chevron {
+.download-format-chevron,
+.download-changelog-chevron {
   position: relative; isolation: isolate;
   display: grid; place-items: center;
   flex: 0 0 auto; width: 30px; height: 28px;
-  margin-left: 12px; color: #fff; font-size: 11px;
-  background: none;
-}
-.download-format-chevron::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: url("ui/btn-square.png") center / 100% 100% no-repeat;
-  filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright));
+  margin-left: 12px; color: #fff; font-size: 11px; background: none;
 }
 .download-format-menu {
-  --bright: .30;
   position: relative; isolation: isolate; width: 100%; z-index: 10;
-  display: grid; gap: 8px; padding: 32px 30px; margin-top: 12px;
+  display: grid; gap: 8px; margin-top: 12px; padding: 32px 30px;
   background: transparent; border: 0;
 }
 .download-format-menu[hidden] { display: none !important; }
 .download-format-option {
-  --bright: .124;
+  --bright: .124;                      /* unselected rows sit darker than the selected one */
   position: relative; isolation: isolate;
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   width: 100%; height: 46px; padding: 0 18px;
   border: 0; background: none;
   color: #fff; font: inherit; font-size: 17px; font-weight: 600;
-  text-align: left; text-shadow: 0 1px 2px rgba(0,0,0,.65);
-  cursor: pointer;
+  text-align: left; text-shadow: 0 1px 2px rgba(0,0,0,.65); cursor: pointer;
 }
-.download-format-option small {
-  color: #fff; font-size: 10px; font-weight: 500;
-  white-space: nowrap;
-}
-.download-changelog-picker {
-  --hue: 225deg; --sat: 1.2; --bright: .30;
-  position: relative; z-index: 7;
-  width: min(100%, 300px); margin: 10px auto 0;
-}
+.download-format-option small { color: #fff; font-size: 10px; font-weight: 500; white-space: nowrap; }
+
+/* ---- Changelog --------------------------------------------------------- */
+.download-changelog-picker { position: relative; z-index: 7; width: min(100%, 300px); margin: 10px auto 0; }
 .download-changelog-toggle {
   list-style: none; position: relative; isolation: isolate;
   display: flex; align-items: center; justify-content: space-between;
@@ -315,69 +326,31 @@ a { color: inherit; }
   font-size: 19px; font-weight: 600; text-align: left;
   text-shadow: 0 1px 2px rgba(0,0,0,.65); cursor: pointer;
 }
-.download-changelog-toggle::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  border: 17px solid transparent;
-  border-image: url("ui/btn-long.png") 32 fill / 17px stretch;
-  filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright))
-          drop-shadow(0 3px 3px rgba(0,0,0,.35));
-}
-.download-changelog-toggle:hover::before,
-.download-changelog-toggle:focus-visible::before { --bright: .34; }
-.download-changelog-toggle:focus-visible { outline: none; }
 .download-changelog-toggle::-webkit-details-marker { display: none; }
 .download-changelog-toggle::marker { content: ""; }
-.download-changelog-chevron {
-  position: relative; isolation: isolate;
-  display: grid; place-items: center;
-  flex: 0 0 auto; width: 30px; height: 28px; margin-left: 12px;
-  font-size: 0;
-}
-.download-changelog-chevron::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: url("ui/btn-square.png") center / 100% 100% no-repeat;
-  filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright));
-}
-.download-changelog-chevron::after { content: "▼"; color: #fff; font-size: 11px; }
 .download-changelog {
   position: relative; isolation: isolate;
-  padding: 34px 32px; margin-top: 10px; max-height: none; overflow: visible;
-  color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.65);
-  background: transparent;
+  margin-top: 10px; padding: 34px 32px;
+  color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.65); background: transparent;
 }
-.download-format-menu::before,
-.download-changelog::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  border: 26px solid transparent;
-  border-image: url("ui/panel-dark.png") 34 36 34 34 fill / 26px stretch;
-  filter: drop-shadow(0 4px 6px rgba(0,0,0,.4));
-}
-/* Scroll only the changelog list; keep the clay frame stationary. */
+.download-changelog-version { margin: 0 0 7px; color: #fff; font-size: 13px; font-weight: 700; }
 .download-changelog ul {
-  max-height: min(34vh, 220px); overflow: auto; scrollbar-width: thin;
+  margin: 0; padding-left: 17px; color: #fff; font-size: 11px; line-height: 1.45;
+  max-height: min(34vh, 220px); overflow: auto;      /* only the list scrolls, so the frame stays put */
+  scrollbar-width: thin; scrollbar-color: #a8a3b1 rgba(0,0,0,.18);
 }
+.download-changelog li + li { margin-top: 5px; }
 .download-changelog ul::-webkit-scrollbar { width: 12px; }
 .download-changelog ul::-webkit-scrollbar-track { background: url("ui/bar-v.png") center / 100% 100% no-repeat; }
 .download-changelog ul::-webkit-scrollbar-thumb { min-height: 30px; background: url("ui/pip.png") center / 100% 100% no-repeat; }
-.download-changelog-version {
-  margin: 0 0 7px;
-  color: #fff; font-size: 13px; font-weight: 700;
-}
-.download-changelog ul {
-  margin: 0; padding-left: 17px;
-  color: #fff; font-size: 11px; line-height: 1.45;
-}
-.download-changelog li + li { margin-top: 5px; }
+
 @media (max-width: 420px) {
-  .download-format-picker { width: min(100%, 270px); }
-  .download-format-toggle { height: 51px; padding-inline: 20px; font-size: 17px; }
-  .download-format-chevron { margin-left: 10px; }
-  .download-format-menu { padding: 28px 22px; }
+  .download-format-picker, .download-changelog-picker { width: min(100%, 270px); }
+  .download-format-toggle, .download-changelog-toggle { height: 51px; padding-inline: 20px; font-size: 17px; }
+  .download-format-chevron, .download-changelog-chevron { margin-left: 10px; }
+  .download-format-menu, .download-changelog { padding: 28px 22px; }
   .download-format-option { height: 42px; padding-inline: 14px; font-size: 15px; }
   .download-format-option small { font-size: 9px; }
-  .download-changelog-picker { width: min(100%, 270px); }
-  .download-changelog-toggle { height: 51px; padding-inline: 20px; font-size: 17px; }
-  .download-changelog { padding: 28px 22px; }
   .download-changelog ul { font-size: 10px; }
 }
 .credits-card { width: min(100%, 690px); margin: 6px auto 0; min-height: 350px; padding: 28px 44px 38px; }
