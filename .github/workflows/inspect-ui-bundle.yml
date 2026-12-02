@@ -1,0 +1,72 @@
+name: Inspect UI bundle archive
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/inspect-ui-bundle.yml"
+      - "files.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Safely extract files.zip for inspection
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path, PurePosixPath
+          import stat
+          import zipfile
+
+          archive = Path("files.zip")
+          output = Path(".bundle-inspection").resolve()
+          output.mkdir(parents=True, exist_ok=True)
+
+          total = 0
+          file_count = 0
+          with zipfile.ZipFile(archive) as zf:
+              for info in zf.infolist():
+                  name = info.filename.replace("\\\\", "/")
+                  member = PurePosixPath(name)
+                  if member.is_absolute() or any(part in ("", ".", "..") for part in member.parts):
+                      raise SystemExit(f"Unsafe archive path: {name!r}")
+                  mode = info.external_attr >> 16
+                  if stat.S_ISLNK(mode):
+                      raise SystemExit(f"Symlinks are not allowed in the archive: {name!r}")
+                  target = (output / Path(*member.parts)).resolve()
+                  if target != output and output not in target.parents:
+                      raise SystemExit(f"Archive path escapes extraction folder: {name!r}")
+                  if info.is_dir():
+                      target.mkdir(parents=True, exist_ok=True)
+                      continue
+                  total += info.file_size
+                  file_count += 1
+                  if total > 100 * 1024 * 1024 or file_count > 250:
+                      raise SystemExit("Archive exceeds inspection limits (100 MiB / 250 files)")
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(zf.read(info))
+                  print(f"{info.file_size:>9} bytes  {name}")
+          print(f"Extracted {file_count} files ({total} bytes) into .bundle-inspection/")
+          PY
+
+      - name: Commit extracted files for review
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f .bundle-inspection
+          if git diff --cached --quiet; then
+            echo "No extracted files to commit."
+            exit 0
+          fi
+          git commit -m "Extract UI bundle for integration review"
+          git push
