@@ -299,10 +299,10 @@ a { color: inherit; }
 .download-format-menu::after {
   content: "";
   position: absolute;
-  inset: 16px 14px;
+  inset: 8px;
   z-index: -2;
   pointer-events: none;
-  background: url("windowHSmallVMed.png") center / cover no-repeat;
+  background: url("ui/panel-fill.png") center / 100% 100% no-repeat;
   filter: sepia(1) hue-rotate(225deg) saturate(1.2) brightness(.30);
 }
 .download-format-menu[hidden] { display: none !important; }
@@ -348,8 +348,16 @@ a { color: inherit; }
 .download-changelog-toggle::-webkit-details-marker { display: none; }
 .download-changelog-toggle::marker { content: ""; }
 .download-changelog-chevron {
+  position: relative; isolation: isolate;
+  display: grid; place-items: center;
+  flex: 0 0 auto; width: 30px; height: 28px;
   margin-left: 12px; color: #fff; font-size: 11px;
   transition: transform .16s ease;
+}
+.download-changelog-chevron::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("ui/btn-square.png") center / 100% 100% no-repeat;
+  filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright));
 }
 .download-changelog-picker[open] .download-changelog-chevron { transform: rotate(180deg); }
 .download-changelog {
@@ -363,10 +371,10 @@ a { color: inherit; }
 .download-changelog::after {
   content: "";
   position: absolute;
-  inset: 16px 14px;
+  inset: 8px;
   z-index: -2;
   pointer-events: none;
-  background: url("windowHSmallVMed.png") center / cover no-repeat;
+  background: url("ui/panel-fill.png") center / 100% 100% no-repeat;
   filter: sepia(1) hue-rotate(225deg) saturate(1.2) brightness(.30);
 }
 .download-changelog::before {
