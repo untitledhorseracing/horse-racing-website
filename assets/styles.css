@@ -264,7 +264,7 @@ a { color: inherit; }
 
 .download-format-menu::before {
   inset: -4px;
-  border-width: 34px;
+  border-width: 22px;
   border-image: url("ui/ui-1.png") 43 fill / 22px stretch;
 }
 
