@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/extract-ui-setup.yml"
+      - "ui-setup-extracted/build_ui_atlas.py"
 
 permissions:
   contents: write
