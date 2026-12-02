@@ -244,8 +244,7 @@ a { color: inherit; }
 
 /* 9-slice + tint, painted behind the content so text stays untinted */
 .download-format-toggle::before,
-.download-format-option::before,
-.download-format-menu::before {
+.download-format-option::before {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
   background: none;
   border-style: solid; border-color: transparent;
@@ -261,13 +260,6 @@ a { color: inherit; }
   inset: 0;
   border-width: 13px;
   border-image: url("ui/btn-med.png") 23 fill / 13px stretch;
-}
-
-.download-format-menu::before {
-  inset: -4px;
-  border: 20px solid transparent;
-  border-image: url("ui/ui-1.png") 43 fill / 20px stretch;
-  filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright));
 }
 
 .download-format-toggle, .download-format-option { background: none; }
@@ -292,18 +284,8 @@ a { color: inherit; }
 .download-format-menu {
   --bright: .30;
   position: relative; isolation: isolate; width: 100%; z-index: 10;
-  display: grid; gap: 8px; margin-top: 12px; padding: 22px 20px;
-  background: transparent;
-  border: 0;
-}
-.download-format-menu::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background: url("ui/panel-fill.png") center / cover no-repeat;
-  filter: sepia(1) hue-rotate(225deg) saturate(1.2) brightness(.30);
+  display: grid; gap: 8px; padding: 32px 30px; margin-top: 12px;
+  background: transparent; border: 0;
 }
 .download-format-menu[hidden] { display: none !important; }
 .download-format-option {
@@ -357,38 +339,26 @@ a { color: inherit; }
   filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright));
 }
 .download-changelog-chevron::after { content: "▼"; color: #fff; font-size: 11px; }
-.download-changelog-picker[open] .download-changelog-chevron::after { content: "▲"; }
 .download-changelog {
   position: relative; isolation: isolate;
-  max-height: min(44vh, 320px); overflow: auto;
-  margin-top: 10px; padding: 22px 22px 20px;
+  padding: 34px 32px; margin-top: 10px; max-height: none; overflow: visible;
   color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.65);
   background: transparent;
-  scrollbar-width: thin; scrollbar-color: #a8a3b1 rgba(0,0,0,.18);
 }
-.download-changelog::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background: url("ui/panel-fill.png") center / cover no-repeat;
-  filter: sepia(1) hue-rotate(225deg) saturate(1.2) brightness(.30);
-}
+.download-format-menu::before,
 .download-changelog::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  border: 20px solid transparent;
-  border-image: url("ui/ui-1.png") 43 fill / 20px stretch;
-  filter: sepia(1) hue-rotate(225deg) saturate(1.2) brightness(var(--bright));
+  border: 26px solid transparent;
+  border-image: url("ui/panel-dark.png") 34 36 34 34 fill / 26px stretch;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,.4));
 }
-.download-changelog::-webkit-scrollbar { width: 12px; }
-.download-changelog::-webkit-scrollbar-track {
-  background: url("ui/bar-v.png") center / 100% 100% no-repeat;
+/* Scroll only the changelog list; keep the clay frame stationary. */
+.download-changelog ul {
+  max-height: min(34vh, 220px); overflow: auto; scrollbar-width: thin;
 }
-.download-changelog::-webkit-scrollbar-thumb {
-  min-height: 30px;
-  background: url("ui/pip.png") center / 100% 100% no-repeat;
-}
+.download-changelog ul::-webkit-scrollbar { width: 12px; }
+.download-changelog ul::-webkit-scrollbar-track { background: url("ui/bar-v.png") center / 100% 100% no-repeat; }
+.download-changelog ul::-webkit-scrollbar-thumb { min-height: 30px; background: url("ui/pip.png") center / 100% 100% no-repeat; }
 .download-changelog-version {
   margin: 0 0 7px;
   color: #fff; font-size: 13px; font-weight: 700;
@@ -402,12 +372,12 @@ a { color: inherit; }
   .download-format-picker { width: min(100%, 270px); }
   .download-format-toggle { height: 51px; padding-inline: 20px; font-size: 17px; }
   .download-format-chevron { margin-left: 10px; }
-  .download-format-menu { padding: 19px 15px; }
+  .download-format-menu { padding: 28px 22px; }
   .download-format-option { height: 42px; padding-inline: 14px; font-size: 15px; }
   .download-format-option small { font-size: 9px; }
   .download-changelog-picker { width: min(100%, 270px); }
   .download-changelog-toggle { height: 51px; padding-inline: 20px; font-size: 17px; }
-  .download-changelog { padding: 19px 17px 17px; }
+  .download-changelog { padding: 28px 22px; }
   .download-changelog ul { font-size: 10px; }
 }
 .credits-card { width: min(100%, 690px); margin: 6px auto 0; min-height: 350px; padding: 28px 44px 38px; }
