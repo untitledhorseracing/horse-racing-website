@@ -2,6 +2,32 @@
   const config = window.SITE_CONFIG || {};
   const path = window.location.pathname.split("/").pop() || "index.html";
 
+  // Give the horse favicon a fresh random hue on every page load.
+  const faviconLink = document.querySelector('link[rel~="icon"]');
+  if (faviconLink) {
+    const faviconUrl = new URL(faviconLink.getAttribute("href"), document.baseURI).href;
+    const faviconImage = new Image();
+    faviconImage.onload = () => {
+      try {
+        const width = faviconImage.naturalWidth || faviconImage.width;
+        const height = faviconImage.naturalHeight || faviconImage.height;
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext("2d");
+        if (!context) return;
+        const randomHue = Math.floor(Math.random() * 360);
+        context.filter = `hue-rotate(${randomHue}deg) saturate(1.4)`;
+        context.drawImage(faviconImage, 0, 0, width, height);
+        context.filter = "none";
+        faviconLink.href = canvas.toDataURL("image/png");
+      } catch (error) {
+        console.warn("Could not recolor the favicon:", error);
+      }
+    };
+    faviconImage.src = faviconUrl;
+  }
+
   // Highlight the current page in the shared navigation.
   document.querySelectorAll(".site-nav a[data-page]").forEach((link) => {
     if (link.dataset.page === path) {
