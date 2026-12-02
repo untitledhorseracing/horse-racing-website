@@ -24,6 +24,32 @@ body {
   font-family: "Comic Papyrus", Arial, Helvetica, sans-serif;
 }
 a { color: inherit; }
+
+/* Reusable 9-slice UI kit elements */
+.ui-kit-well {
+  position: relative;
+  isolation: isolate;
+  border: 18px solid transparent;
+  border-image: url("ui/well-box.png") 34 fill / 18px stretch;
+}
+.ui-kit-well--horizontal {
+  border-width: 8px;
+  border-image: url("ui/well-h.png") 14 fill / 8px stretch;
+}
+.ui-kit-well--vertical {
+  border-width: 8px;
+  border-image: url("ui/well-v.png") 13 fill / 8px stretch;
+}
+.ui-kit-fade {
+  background: url("ui/fade.png") center / 100% 100% no-repeat;
+}
+.ui-kit-checkmark {
+  display: inline-block;
+  width: 24px;
+  height: 20px;
+  background: url("ui/checkmark.png") center / contain no-repeat;
+}
+
 .site-shell {
   width: min(100%, var(--site-width));
   margin: 0 auto;
@@ -239,7 +265,7 @@ a { color: inherit; }
 .download-format-menu::before {
   inset: -4px;
   border-width: 34px;
-  border-image: url("ui-panel.png") 60 fill / 34px stretch;
+  border-image: url("ui/ui-1.png") 43 fill / 22px stretch;
 }
 
 .download-format-toggle, .download-format-option { background: none; }
@@ -315,8 +341,8 @@ a { color: inherit; }
 }
 .download-changelog::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  border: 34px solid transparent;
-  border-image: url("ui-panel.png") 60 fill / 34px stretch;
+  border: 22px solid transparent;
+  border-image: url("ui/ui-1.png") 43 fill / 22px stretch;
   filter: sepia(1) hue-rotate(225deg) saturate(1.2) brightness(var(--bright))
           drop-shadow(0 4px 6px rgba(0,0,0,.3));
 }
