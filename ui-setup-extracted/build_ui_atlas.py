@@ -35,7 +35,7 @@ def main():
     def emit(name, kind, im):
         nonlocal n
         w, h = im.size
-        s = {"icon": 0}.get(kind, max(2, round(min(w, h) * RATIO[kind])))
+        s = 0 if kind == "icon" else max(2, round(min(w, h) * RATIO[kind]))
         im.save(out / f"{name}.png", optimize=True)
         manifest[name] = {"file": f"{name}.png", "w": w, "h": h, "kind": kind,
                           "slice": [] if kind == "icon" else [s, s, s, s]}
