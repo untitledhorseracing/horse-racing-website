@@ -250,6 +250,35 @@ a { color: inherit; }
   color: #fff; font-size: 10px; font-weight: 500;
   white-space: nowrap;
 }
+.download-changelog {
+  margin-top: 7px;
+  padding: 12px 3px 2px;
+  border-top: 1px solid rgba(255,255,255,.28);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,.65);
+}
+.download-changelog-title {
+  margin: 0 0 5px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.download-changelog-version {
+  margin: 0 0 5px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.download-changelog ul {
+  margin: 0;
+  padding-left: 17px;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.45;
+}
+.download-changelog li + li { margin-top: 5px; }
 @media (max-width: 420px) {
   .download-format-picker { width: min(100%, 270px); }
   .download-format-toggle { height: 51px; padding-inline: 20px; font-size: 17px; }
