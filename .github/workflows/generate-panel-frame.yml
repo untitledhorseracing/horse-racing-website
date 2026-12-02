@@ -1,4 +1,4 @@
-name: Generate clay panel frame
+name: Generate clay panel frame (triggered from ui-frame-gen2)
 
 on:
   push:
