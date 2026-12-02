@@ -55,6 +55,17 @@ jobs:
       - name: Build 9-slice UI assets from the website atlas
         shell: bash
         run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path("ui-setup-extracted/build_ui_atlas.py")
+          source = path.read_text(encoding="utf-8")
+          old = 's = {"icon": 0}.get(kind, max(2, round(min(w, h) * RATIO[kind])))'
+          new = 's = 0 if kind == "icon" else max(2, round(min(w, h) * RATIO[kind]))'
+          if old in source:
+              path.write_text(source.replace(old, new), encoding="utf-8")
+          elif new not in source:
+              raise SystemExit("Could not find the expected icon slice expression in the atlas builder.")
+          PY
           python3 -m venv .venv-ui
           .venv-ui/bin/pip install numpy Pillow scipy
           .venv-ui/bin/python ui-setup-extracted/build_ui_atlas.py assets/uiAtlas.png --out assets --scale 0.5
