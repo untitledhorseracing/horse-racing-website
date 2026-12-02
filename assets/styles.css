@@ -42,8 +42,16 @@ a { color: inherit; }
   display: none;
   width: 100%; min-height: 48px;
   border: 1px solid rgba(255,255,255,.18);
-  color: white; background: linear-gradient(#444252, #24232b);
+  position: relative; isolation: isolate;
+  color: white; background: none;
   font: inherit; font-size: 18px; cursor: pointer;
+}
+.menu-toggle::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: 15px solid transparent;
+  border-image: url("ui/btn-wide.png") 32 fill / 15px stretch;
+  filter: sepia(1) hue-rotate(225deg) saturate(1.2) brightness(.38)
+          drop-shadow(0 3px 4px rgba(0,0,0,.3));
 }
 .site-nav {
   display: grid;
@@ -156,7 +164,14 @@ a { color: inherit; }
 .page-heading { margin: 2px auto 24px; padding: 12px 26px 15px; width: min(100%, 620px); text-align: center; font-size: 28px; font-weight: 400; text-transform: lowercase; background: url("section-underline.png") center / 100% 100% no-repeat; }
 .play-area { display: grid; place-items: center; padding: 10px 0 24px; }
 .play-fullscreen-row { width: min(100%, 880px); display: flex; justify-content: flex-end; margin: 0 0 8px; }
-.play-fullscreen-button { min-width: 178px; min-height: 54px; padding: 9px 24px 11px; border: 0; background: url("stone-button.png") center / 100% 100% no-repeat; color: #fff; font: inherit; font-size: 21px; text-transform: lowercase; cursor: pointer; transition: transform .14s ease, filter .14s ease; }
+.play-fullscreen-button { min-width: 178px; min-height: 54px; padding: 9px 24px 11px; border: 0; position: relative; isolation: isolate; background: none; color: #fff; font: inherit; font-size: 21px; text-transform: lowercase; cursor: pointer; transition: transform .14s ease, filter .14s ease; }
+.play-fullscreen-button::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: 16px solid transparent;
+  border-image: url("ui/btn-long.png") 32 fill / 16px stretch;
+  filter: sepia(1) hue-rotate(225deg) saturate(1.2) brightness(.42)
+          drop-shadow(0 4px 6px rgba(0,0,0,.28));
+}
 .play-fullscreen-button:hover, .play-fullscreen-button:focus-visible { transform: translateY(-2px); filter: brightness(1.15); outline: none; }
 .play-fullscreen-button:focus-visible { outline: 2px solid rgba(255,255,255,.85); outline-offset: 3px; }
 .game-frame-wrap { width: min(100%, 880px); aspect-ratio: 4 / 3; border: 9px solid #111015; background: #000; box-shadow: 0 18px 40px rgba(0,0,0,.42); display: grid; place-items: center; overflow: hidden; }
@@ -167,7 +182,14 @@ a { color: inherit; }
 .game-frame-wrap:fullscreen iframe { width: 100%; height: 100%; }
 .play-note { max-width: 760px; margin: 12px auto 0; color: var(--muted); text-align: center; line-height: 1.5; font-size: 15px; }
 .download-card { width: min(100%, 700px); min-height: 365px; margin: 10px auto 0; padding: 34px 54px 44px; position: relative; }
-.download-action { width: min(100%, 490px); min-height: 82px; margin: 0 auto 22px; display: flex; align-items: center; justify-content: center; position: relative; background: url("stone-button.png") center / 100% 100% no-repeat; color: #fff; text-decoration: none; font-size: 26px; text-align: center; transition: transform .14s ease, filter .14s ease; }
+.download-action { width: min(100%, 490px); min-height: 82px; margin: 0 auto 22px; display: flex; align-items: center; justify-content: center; position: relative; isolation: isolate; background: none; color: #fff; text-decoration: none; font-size: 26px; text-align: center; transition: transform .14s ease, filter .14s ease; }
+.download-action::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: 18px solid transparent;
+  border-image: url("ui/btn-wide.png") 32 fill / 18px stretch;
+  filter: sepia(1) hue-rotate(225deg) saturate(1.2) brightness(.42)
+          drop-shadow(0 5px 7px rgba(0,0,0,.28));
+}
 .download-action:hover:not(.is-disabled), .download-action:focus-visible:not(.is-disabled) { transform: translateY(-2px); filter: brightness(1.15); outline: none; }
 .download-action.is-disabled { color: #e6e2e8; cursor: not-allowed; filter: grayscale(.15) brightness(.8); }
 .download-meta { margin-left: 22px; font-size: clamp(18px, 2.4vw, 27px); line-height: 1.65; }
@@ -203,11 +225,15 @@ a { color: inherit; }
   filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright))
           drop-shadow(0 3px 3px rgba(0,0,0,.35));
 }
-.download-format-toggle::before,
+.download-format-toggle::before {
+  inset: 0;
+  border-width: 17px;
+  border-image: url("ui/btn-long.png") 32 fill / 17px stretch;
+}
 .download-format-option::before {
   inset: 0;
-  border-width: 0; border-image: url("ui-button.png") 28 fill / 22px stretch;
-  border-width: 22px;
+  border-width: 13px;
+  border-image: url("ui/btn-med.png") 23 fill / 13px stretch;
 }
 
 .download-format-menu::before {
@@ -224,10 +250,16 @@ a { color: inherit; }
 .download-format-option.is-selected::before { --bright: .36; }
 
 .download-format-chevron {
+  position: relative; isolation: isolate;
   display: grid; place-items: center;
-  flex: 0 0 auto; width: auto; height: auto;
-  margin-left: 12px; color: #fff; font-size: 13px;
+  flex: 0 0 auto; width: 30px; height: 28px;
+  margin-left: 12px; color: #fff; font-size: 11px;
   background: none;
+}
+.download-format-chevron::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("ui/btn-square.png") center / 100% 100% no-repeat;
+  filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright));
 }
 .download-format-menu {
   --bright: .30;
@@ -250,33 +282,59 @@ a { color: inherit; }
   color: #fff; font-size: 10px; font-weight: 500;
   white-space: nowrap;
 }
-.download-changelog {
-  margin-top: 7px;
-  padding: 12px 3px 2px;
-  border-top: 1px solid rgba(255,255,255,.28);
-  color: #fff;
-  text-shadow: 0 1px 2px rgba(0,0,0,.65);
+.download-changelog-picker {
+  --hue: 225deg; --sat: 1.2; --bright: .30;
+  position: relative; z-index: 7;
+  width: min(100%, 300px); margin: 10px auto 0;
 }
-.download-changelog-title {
-  margin: 0 0 5px;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+.download-changelog-toggle {
+  list-style: none;
+  position: relative; isolation: isolate;
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; height: 48px; padding: 0 18px;
+  border: 14px solid transparent;
+  border-image: url("ui/btn-med.png") 23 fill / 14px stretch;
+  color: #fff; background: none; font: inherit;
+  font-size: 17px; font-weight: 600; text-align: left;
+  text-shadow: 0 1px 2px rgba(0,0,0,.65);
+  cursor: pointer;
+}
+.download-changelog-toggle::-webkit-details-marker { display: none; }
+.download-changelog-toggle::marker { content: ""; }
+.download-changelog-chevron {
+  margin-left: 12px; color: #fff; font-size: 11px;
+  transition: transform .16s ease;
+}
+.download-changelog-picker[open] .download-changelog-chevron { transform: rotate(180deg); }
+.download-changelog {
+  position: relative; isolation: isolate;
+  max-height: min(44vh, 320px); overflow: auto;
+  margin-top: 10px; padding: 24px 20px 19px;
+  color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.65);
+  scrollbar-width: thin; scrollbar-color: #a8a3b1 rgba(0,0,0,.18);
+}
+.download-changelog::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: 34px solid transparent;
+  border-image: url("ui-panel.png") 60 fill / 34px stretch;
+  filter: sepia(1) hue-rotate(225deg) saturate(1.2) brightness(var(--bright))
+          drop-shadow(0 4px 6px rgba(0,0,0,.3));
+}
+.download-changelog::-webkit-scrollbar { width: 12px; }
+.download-changelog::-webkit-scrollbar-track {
+  background: url("ui/bar-v.png") center / 100% 100% no-repeat;
+}
+.download-changelog::-webkit-scrollbar-thumb {
+  min-height: 30px;
+  background: url("ui/pip.png") center / 100% 100% no-repeat;
 }
 .download-changelog-version {
-  margin: 0 0 5px;
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
+  margin: 0 0 7px;
+  color: #fff; font-size: 13px; font-weight: 700;
 }
 .download-changelog ul {
-  margin: 0;
-  padding-left: 17px;
-  color: #fff;
-  font-size: 11px;
-  line-height: 1.45;
+  margin: 0; padding-left: 17px;
+  color: #fff; font-size: 11px; line-height: 1.45;
 }
 .download-changelog li + li { margin-top: 5px; }
 @media (max-width: 420px) {
@@ -286,6 +344,10 @@ a { color: inherit; }
   .download-format-menu { padding: 22px 16px; }
   .download-format-option { height: 42px; padding-inline: 14px; font-size: 15px; }
   .download-format-option small { font-size: 9px; }
+  .download-changelog-picker { width: min(100%, 270px); }
+  .download-changelog-toggle { height: 46px; padding-inline: 15px; font-size: 16px; border-width: 12px; }
+  .download-changelog { padding: 21px 15px 17px; }
+  .download-changelog ul { font-size: 10px; }
 }
 .credits-card { width: min(100%, 690px); margin: 6px auto 0; min-height: 350px; padding: 28px 44px 38px; }
 .credits-card h1 { margin-bottom: 10px; }
