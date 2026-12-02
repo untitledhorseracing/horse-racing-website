@@ -264,9 +264,9 @@ a { color: inherit; }
 }
 
 .download-format-menu::before {
-  inset: -4px;
-  border-width: 22px;
-  border-image: url("ui/ui-1.png") 43 fill / 22px stretch;
+  inset: -6px;
+  border: 0;
+  background: url("windowHSmallVMed.png") center / 100% 100% no-repeat;
 }
 
 .download-format-toggle, .download-format-option { background: none; }
@@ -350,8 +350,7 @@ a { color: inherit; }
 }
 .download-changelog::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  border: 22px solid transparent;
-  border-image: url("ui/ui-1.png") 43 fill / 22px stretch;
+  background: url("windowHSmallVMed.png") center / 100% 100% no-repeat;
   filter: sepia(1) hue-rotate(225deg) saturate(1.2) brightness(var(--bright))
           drop-shadow(0 4px 6px rgba(0,0,0,.3));
 }
