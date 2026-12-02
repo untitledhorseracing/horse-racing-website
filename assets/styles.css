@@ -271,7 +271,7 @@ a { color: inherit; }
 .download-changelog-toggle { --clay-img: url("ui/btn-long.png");  --clay-slice: 32 fill; --clay-bw: 17px; }
 .download-format-option    { --clay-img: url("ui/btn-med.png");   --clay-slice: 23 fill; --clay-bw: 13px; }
 .download-format-menu,
-.download-changelog        { --clay-img: url("ui/panel-window.png"); --clay-slice: 35 38 35 38; --clay-bw: 30px;
+.download-changelog        { --clay-img: url("ui/panel-window.png"); --clay-slice: 35 38 35 38; --clay-bw: 38px;
                              --clay-floor: url("ui/panel-floor.png"); }
 
 /* ---- STATES ------------------------------------------------------------ */
@@ -350,7 +350,7 @@ a { color: inherit; }
   .download-format-picker, .download-changelog-picker { width: min(100%, 270px); }
   .download-format-toggle, .download-changelog-toggle { height: 51px; padding-inline: 20px; font-size: 17px; }
   .download-format-chevron, .download-changelog-chevron { margin-left: 10px; }
-  .download-format-menu, .download-changelog { padding: 36px 30px; }
+  .download-format-menu, .download-changelog { padding: 44px 40px; }
   .download-format-option { height: 42px; padding-inline: 14px; font-size: 15px; }
   .download-format-option small { font-size: 9px; }
   .download-changelog ul { font-size: 10px; }

@@ -137,7 +137,7 @@ in CSS, set `data-clay-bw` yourself or remove the script; it is a safeguard, not
 | `assets/ui/btn-long.png` | toggle buttons (slice 32, bw 17) |
 | `assets/ui/btn-med.png` | option rows (slice 23, bw 13) |
 | `assets/ui/btn-square.png` | chevron button (plain background) |
-| `assets/ui/panel-window.png` | custom window-Menus raised rim (slice 35 38 35 38, bw 30, no fill) |
+| `assets/ui/panel-window.png` | custom window-Menus raised rim (slice 35 38 35 38, bw 38, no fill) |
 | `assets/ui/well-box.png` | black inset rim (9-slice, layered over the panel floor) |
 | `assets/ui/panel-floor.png` | tiled texture for the window-Menus recessed floor |
 | `assets/ui/bar-v.png`, `pip.png` | scrollbar track / thumb |
