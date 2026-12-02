@@ -232,7 +232,7 @@ a { color: inherit; }
 .download-format-picker.tint-blue { --hue: 150deg; --sat: 1.4; --bright: 1; }
 
 .download-format-toggle {
-  --bright: .124;
+  --bright: .30;
   position: relative; isolation: isolate;
   display: flex; align-items: center; justify-content: space-between;
   width: 100%; height: 55px; padding: 0 24px;
@@ -310,7 +310,7 @@ a { color: inherit; }
   white-space: nowrap;
 }
 .download-changelog-picker {
-  --hue: 225deg; --sat: 1.2; --bright: .124;
+  --hue: 225deg; --sat: 1.2; --bright: .30;
   position: relative; z-index: 7;
   width: min(100%, 300px); margin: 10px auto 0;
 }
