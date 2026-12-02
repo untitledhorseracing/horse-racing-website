@@ -237,7 +237,7 @@ a { color: inherit; }
 .download-format-picker.tint-green { --hue: 70deg;  --sat: 1.6; --bright: .95; }
 .download-format-picker.tint-blue  { --hue: 150deg; --sat: 1.4; --bright: 1; }
 
-/* ---- SHARED 1: frame (9-slice) ---------------------------------------- */
+/* ---- SHARED 1: raised clay window frame (9-slice) --------------------- */
 .download-format-toggle::before,
 .download-format-option::before,
 .download-changelog-toggle::before,
@@ -247,14 +247,16 @@ a { color: inherit; }
   border: var(--clay-bw) solid transparent;
   border-image: var(--clay-img) var(--clay-slice) / var(--clay-bw) stretch;
   filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright))
-          drop-shadow(0 3px 3px rgba(0,0,0,.35));
+          drop-shadow(0 4px 6px rgba(0,0,0,.38));
 }
-/* ---- SHARED 2: recessed black indent surface (panels only) ------------- */
+/* ---- SHARED 2: textured recessed floor with atlas indent rim ------------ */
 .download-format-menu::after,
 .download-changelog::after {
-  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
-  border: 18px solid transparent;
-  border-image: url("ui/well-box.png") 34 fill / 18px stretch;
+  content: ""; position: absolute; inset: 26px; z-index: -2; pointer-events: none;
+  border: 12px solid transparent;
+  border-image: url("ui/well-box.png") 34 fill / 12px stretch;
+  background: var(--clay-floor) 0 0 repeat;
+  filter: sepia(1) hue-rotate(var(--hue)) saturate(var(--sat)) brightness(var(--bright));
 }
 /* ---- SHARED 3: square icon button behind chevrons ---------------------- */
 .download-format-chevron::before,
@@ -269,7 +271,8 @@ a { color: inherit; }
 .download-changelog-toggle { --clay-img: url("ui/btn-long.png");  --clay-slice: 32 fill; --clay-bw: 17px; }
 .download-format-option    { --clay-img: url("ui/btn-med.png");   --clay-slice: 23 fill; --clay-bw: 13px; }
 .download-format-menu,
-.download-changelog        { --clay-img: url("ui/panel-menu.png"); --clay-slice: 28 30 28 30; --clay-bw: 26px; }
+.download-changelog        { --clay-img: url("ui/panel-window.png"); --clay-slice: 35 38 35 38; --clay-bw: 30px;
+                             --clay-floor: url("ui/panel-floor.png"); }
 
 /* ---- STATES ------------------------------------------------------------ */
 .download-format-toggle:hover::before,
