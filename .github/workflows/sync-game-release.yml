@@ -15,27 +15,61 @@ jobs:
       - name: Check out website
         uses: actions/checkout@v4
 
-      - name: Download and unpack v2.3.7
+      - name: Download and unpack v2.3.7a
         shell: bash
         run: |
           set -euo pipefail
-          curl -fL "https://github.com/untitledhorseracing/horse-racing-website/releases/download/v.2.3.7/v2.3.7-web.zip" -o /tmp/v2.3.7-web.zip
+          RELEASE_ZIP="https://github.com/untitledhorseracing/horse-racing-website/releases/download/v.2.3.7_accounts/v.2.3.7a-web.zip"
+          curl -fL "$RELEASE_ZIP" -o /tmp/v2.3.7a-web.zip
+          echo "24e11e656c25a0750f5fbb4c0c9e5da6562f5c3024de6c295de376e296cad74a  /tmp/v2.3.7a-web.zip" | sha256sum -c -
           mkdir -p /tmp/game-release
-          unzip -q /tmp/v2.3.7-web.zip -d /tmp/game-release
-          test -f /tmp/game-release/index.html
-          test -f /tmp/game-release/script.js
-          test -d /tmp/game-release/assets
-          test -f /tmp/game-release/assets/project.json
+          unzip -q /tmp/v2.3.7a-web.zip -d /tmp/game-release
+
+          GAME_ROOT=""
+          while IFS= read -r -d '' candidate; do
+            candidate_dir="$(dirname "$candidate")"
+            if [[ -f "$candidate_dir/script.js" && -f "$candidate_dir/assets/project.json" ]]; then
+              GAME_ROOT="$candidate_dir"
+              break
+            fi
+          done < <(find /tmp/game-release -type f -name index.html -print0)
+
+          if [[ -z "$GAME_ROOT" ]]; then
+            echo "Could not find the packaged game root (index.html, script.js, assets/project.json)." >&2
+            find /tmp/game-release -maxdepth 3 -type f | head -80
+            exit 1
+          fi
+
+          echo "Using game files from: $GAME_ROOT"
+          test -s "$GAME_ROOT/index.html"
+          test -s "$GAME_ROOT/script.js"
+          test -s "$GAME_ROOT/assets/project.json"
 
       - name: Replace hosted game files
         shell: bash
         run: |
           set -euo pipefail
-          rm -rf game/assets
-          mkdir -p game/assets
-          cp /tmp/game-release/index.html game/index.html
-          cp /tmp/game-release/script.js game/script.js
-          cp -a /tmp/game-release/assets/. game/assets/
+          rm -rf game
+          mkdir -p game
+          cp -a /tmp/game-release/. game/ 2>/dev/null || true
+
+          # If the ZIP wraps the game in a containing directory, promote that
+          # directory's complete contents to the website's game/ folder.
+          if [[ ! -f game/index.html ]]; then
+            GAME_ROOT="$(find /tmp/game-release -type f -name index.html -print -quit | xargs -r dirname)"
+            if [[ -z "$GAME_ROOT" || ! -f "$GAME_ROOT/script.js" || ! -f "$GAME_ROOT/assets/project.json" ]]; then
+              echo "The extracted ZIP does not contain the expected game files." >&2
+              exit 1
+            fi
+            rm -rf game
+            mkdir -p game
+            cp -a "$GAME_ROOT"/. game/
+          fi
+
+          test -s game/index.html
+          test -s game/script.js
+          test -s game/assets/project.json
+          echo "Copied $(find game -type f | wc -l) game files."
 
       - name: Commit replacement game
         shell: bash
@@ -45,8 +79,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A game
           if git diff --cached --quiet; then
-            echo "Game files already match v2.3.7."
+            echo "Game files already match v2.3.7a."
             exit 0
           fi
-          git commit -m "Replace hosted game with v2.3.7"
+          git commit -m "Replace hosted game with v2.3.7a"
           git push
