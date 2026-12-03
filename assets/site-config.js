@@ -8,7 +8,7 @@ window.SITE_CONFIG = {
   GAME_READY: true,
   GAME_FILE: "game/index.html?v=20261202-v237a",
   GAME_DOWNLOAD_URL: "https://github.com/untitledhorseracing/horse-racing-website/releases/download/v.2.3.7_accounts/v2.3.7a.html",
-  GAME_VERSION: "v2.3.7a",
+  GAME_VERSION: "v.2.3.7a",
   GAME_SIZE_LABEL: "HTML download · 119.9 MB",
   DEFAULT_GAME_FORMAT: "html",
   GAME_DOWNLOADS: {
