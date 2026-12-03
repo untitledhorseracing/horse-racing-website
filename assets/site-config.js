@@ -6,21 +6,21 @@
 */
 window.SITE_CONFIG = {
   GAME_READY: true,
-  GAME_FILE: "game/index.html",
-  GAME_DOWNLOAD_URL: "https://github.com/untitledhorseracing/horse-racing-website/releases/download/v.2.3.7/v.2.3.7.html",
-  GAME_VERSION: "v2.3.7",
+  GAME_FILE: "game/index.html?v=20261202-v237a",
+  GAME_DOWNLOAD_URL: "https://github.com/untitledhorseracing/horse-racing-website/releases/download/v.2.3.7_accounts/v2.3.7a.html",
+  GAME_VERSION: "v2.3.7a",
   GAME_SIZE_LABEL: "HTML download · 119.9 MB",
   DEFAULT_GAME_FORMAT: "html",
   GAME_DOWNLOADS: {
     html: {
-      url: "https://github.com/untitledhorseracing/horse-racing-website/releases/download/v.2.3.7/v.2.3.7.html",
+      url: "https://github.com/untitledhorseracing/horse-racing-website/releases/download/v.2.3.7_accounts/v2.3.7a.html",
       sizeLabel: "HTML download · 119.9 MB",
       displayName: "HTML version",
       buttonLabel: "download HTML"
     },
     zip: {
-      url: "https://github.com/untitledhorseracing/horse-racing-website/releases/download/v.2.3.7/v2.3.7-web.zip",
-      sizeLabel: "ZIP download · 93.1 MB",
+      url: "https://github.com/untitledhorseracing/horse-racing-website/releases/download/v.2.3.7_accounts/v.2.3.7a-web.zip",
+      sizeLabel: "ZIP download · 93.2 MB",
       displayName: "ZIP version",
       buttonLabel: "download ZIP"
     }
