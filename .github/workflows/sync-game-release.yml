@@ -15,15 +15,15 @@ jobs:
       - name: Check out website
         uses: actions/checkout@v4
 
-      - name: Download and unpack v2.3.7a
+      - name: Download and unpack v2.3.7b
         shell: bash
         run: |
           set -euo pipefail
-          RELEASE_ZIP="https://github.com/untitledhorseracing/horse-racing-website/releases/download/v.2.3.7_accounts/v.2.3.7a-web.zip"
-          curl -fL "$RELEASE_ZIP" -o /tmp/v2.3.7a-web.zip
-          echo "24e11e656c25a0750f5fbb4c0c9e5da6562f5c3024de6c295de376e296cad74a  /tmp/v2.3.7a-web.zip" | sha256sum -c -
+          RELEASE_ZIP="https://github.com/untitledhorseracing/horse-racing-website/releases/download/v.2.3.7b/v.2.3.7b_web.zip"
+          curl -fL "$RELEASE_ZIP" -o /tmp/v2.3.7b-web.zip
+          echo "d2991e92feda08314cab0f6383cc6678bb49101caec614ce1f8bb1082748a8ee  /tmp/v2.3.7b-web.zip" | sha256sum -c -
           mkdir -p /tmp/game-release
-          unzip -q /tmp/v2.3.7a-web.zip -d /tmp/game-release
+          unzip -q /tmp/v2.3.7b-web.zip -d /tmp/game-release
 
           GAME_ROOT=""
           while IFS= read -r -d '' candidate; do
@@ -79,8 +79,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A game
           if git diff --cached --quiet; then
-            echo "Game files already match v2.3.7a."
+            echo "Game files already match v2.3.7b."
             exit 0
           fi
-          git commit -m "Replace hosted game with v2.3.7a"
+          git commit -m "Replace hosted game with v2.3.7b"
           git push
