@@ -5,6 +5,7 @@ on:
     paths:
       - ".github/workflows/sync-game-release.yml"
       - "assets/site-config.js"
+  workflow_dispatch:
 
 permissions:
   contents: write
