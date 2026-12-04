@@ -1,4 +1,5 @@
 /*
+  Release sync target: v.2.3.7b
   Website settings
   1. GAME_FILE is the game page used by the Play iframe.
   2. GAME_DOWNLOAD_URL points to the standalone HTML game download.
