@@ -13,7 +13,7 @@ window.SITE_CONFIG = {
   DEFAULT_GAME_FORMAT: "html",
   GAME_DOWNLOADS: {
     html: {
-      url: "https://github.com/untitledhorseracing/horse-racing-website/releases/download/v.2.3.7_accounts/v2.3.7a.html",
+      url: "https://github.com/untitledhorseracing/horse-racing-website/releases/download/v.2.3.7b/v.2.3.7b.html",
       sizeLabel: "HTML download · 129.5 MB",
       displayName: "HTML version",
       buttonLabel: "download HTML"
