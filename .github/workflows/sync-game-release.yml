@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/sync-game-release.yml"
+      - "assets/site-config.js"
 
 permissions:
   contents: write
